@@ -165,3 +165,5 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .pick.has-img { padding-top: 0; overflow: hidden; }
 .pick.has-img img { display: block; width: calc(100% + 44px); max-width: none; height: 150px; object-fit: cover; margin: 0 -22px 14px; }
 .pick.has-img i { top: 160px; }
+.hero.with-photo .picker, .hero.with-photo .facts { grid-column: 1 / -1; }
+.hero.with-photo .picker { margin-top: 28px; }
