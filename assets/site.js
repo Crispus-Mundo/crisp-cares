@@ -21,18 +21,20 @@
     '<a class="btn btn-solid" href="' + esc(P.book.url) + '">' + esc(P.book.label) + '</a></div></div></header>';
 
   // hero
-  h += '<main><section class="hero"><div class="wrap"><h1>' + esc(P.title) +
+  h += '<main><section class="hero' + (P.photo ? ' with-photo' : '') + '"><div class="wrap"><h1>' + esc(P.title) +
     '<svg class="stroke" viewBox="0 0 520 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 120 2, 260 2, 516 9"/></svg></h1>' +
     '<p class="lead">' + esc(P.lead) + '</p>';
   if (P.picker) {
     h += '<div class="picker">' + P.picker.map(function (o) {
-      return '<a class="pick" href="' + esc(o.url) + '"><i aria-hidden="true">' + (o.icon || '+') + '</i><b>' + esc(o.name) + '</b><span>' + esc(o.desc) + '</span></a>';
+      return '<a class="pick' + (o.img ? ' has-img' : '') + '" href="' + esc(o.url) + '">' + (o.img ? '<img src="' + esc(o.img) + '" alt="" loading="lazy">' : '') + '<i aria-hidden="true">' + (o.icon || '+') + '</i><b>' + esc(o.name) + '</b><span>' + esc(o.desc) + '</span></a>';
     }).join('') + '</div>';
   } else {
     h += '<div class="hero-ctas"><a class="btn btn-solid" href="' + esc(P.book.url) + '">' + esc(P.book.label) + '</a>' +
       '<a class="btn btn-ghost" href="#fit">Take the 30-second fit check</a></div>';
   }
   if (P.facts) h += '<ul class="facts">' + P.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+  if (P.alt) h += '<p class="hero-alt"><a class="btn btn-ghost" href="' + esc(P.alt.url) + '">' + esc(P.alt.label) + '</a></p>';
+  if (P.photo) h += '<figure class="hero-photo"><img src="' + esc(P.photo.src) + '" alt="' + esc(P.photo.alt || '') + '" loading="eager"></figure>';
   h += '</div></section>';
 
   // quiz

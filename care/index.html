@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Start care | Crisp Cares Environmental Services</title>
+<meta name="description" content="Open a private care file with Crisp Cares: home care, patient advocacy, hospital bedside support and more in Metro Detroit. A real person calls you within 48 hours.">
+<meta property="og:title" content="Start care with Crisp Cares">
+<meta property="og:description" content="Home care, patient advocacy and hospital bedside support. A real person calls you within 48 hours.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?w=1200&h=630&fit=crop&q=70">
+<meta name="theme-color" content="#1B2951">
+<link rel="icon" href="../apps/cces-care-portal/icon-192.png">
+<link rel="apple-touch-icon" href="../apps/cces-care-portal/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2951;--navy2:#24366a;--gold:#C9A961;--cream:#FAF7F0;--ink:#1d2430;--muted:#5b6575;--line:#e3ddd0;--ok:#1f7a4d;--bad:#a33030}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--navy)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:62px}
+.mark{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:Cinzel,Georgia,serif;font-size:18px;letter-spacing:.04em;flex:1}
+.mark svg{width:34px;height:34px;background:#fff;border-radius:50%}
+.mark small{display:block;font-family:Figtree,sans-serif;font-size:11px;letter-spacing:.06em;opacity:.8;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff;background:transparent}
+.btn-line{border-color:var(--navy);color:var(--navy);background:#fff}
+.top .btn{padding:8px 14px;font-size:14px}
+@media(max-width:560px){.top .hide-sm{display:none}}
+.hero{position:relative;color:#fff;background:var(--navy) url('https://images.unsplash.com/photo-1765896387387-0538bc9f997e?w=1600&h=900&fit=crop&q=70') center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,41,81,.95) 0%,rgba(27,41,81,.82) 48%,rgba(27,41,81,.35) 100%)}
+.hero .wrap{position:relative;padding:64px 18px 70px}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 14px;max-width:620px}
+.hero p{font-size:18px;max-width:560px;margin:0 0 24px;color:#eef1f8}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.promise{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none;font-size:15px}
+.promise li:before{content:"\2713";color:var(--gold);font-weight:700;margin-right:8px}
+section.block{padding:54px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(28px,4vw,38px);color:var(--navy);margin:0 0 8px;line-height:1.15}
+.sub{color:var(--muted);margin:0 0 26px;max-width:680px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(27,41,81,.06);display:flex;flex-direction:column}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#e9e4d8}
+.card .in{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;color:var(--navy);font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.card a{font-weight:700;text-decoration:none}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.steps li{background:var(--cream);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.steps li:before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:700;margin-bottom:8px}
+.steps b{display:block;color:var(--navy)}
+.steps span{color:var(--muted);font-size:15px}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.split img{width:100%;border-radius:20px;height:360px;object-fit:cover;box-shadow:0 12px 30px rgba(27,41,81,.18)}
+@media(max-width:780px){.split{grid-template-columns:1fr}.split img{height:240px}}
+.ticks{list-style:none;padding:0;margin:0 0 18px}
+.ticks li{padding:6px 0 6px 30px;position:relative}
+.ticks li:before{content:"\2713";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:12px;display:grid;place-items:center;font-weight:700}
+/* portal */
+#portal{scroll-margin-top:70px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.tabs button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;white-space:nowrap;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 6px 22px rgba(27,41,81,.06)}
+.panel.on{display:block}
+.panel h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--navy);font-size:28px;margin:0 0 4px}
+.panel .intro{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.full{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:14px;color:var(--navy);margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(201,169,97,.45);border-color:var(--gold)}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px}
+.checks label{display:flex;gap:9px;align-items:flex-start;font-weight:400;color:var(--ink);margin:0}
+.checks input,.consent input{width:auto;margin-top:5px}
+.adv{background:#fbf8f0;border-color:#e4d6ad}
+.adv legend{display:flex;align-items:center;gap:8px}
+.adv .tag{background:var(--gold);color:var(--navy);font-size:11px;border-radius:999px;padding:2px 8px;text-transform:uppercase;letter-spacing:.05em}
+.consent{display:flex;gap:10px;font-weight:400;color:var(--ink)}
+.actions{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.actions .btn{padding:13px 26px;font-size:17px}
+.busy .btn{opacity:.6;pointer-events:none}
+.spin{display:none;color:var(--muted)}
+.busy .spin{display:inline}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.note{border-radius:12px;padding:14px 16px;margin:0 0 16px;display:none}
+.note.ok{display:block;background:#e9f6ef;border:1px solid #b9e0c9;color:#164f33}
+.note.bad{display:block;background:#fbecec;border:1px solid #f0c2c2;color:#6b1f1f}
+.journey{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.journey span{font-size:13px;border-radius:999px;padding:4px 10px;background:#eef0f5;color:var(--muted)}
+.journey span.done{background:var(--navy);color:#fff}
+.help{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);color:var(--muted);font-size:15px;align-items:center}
+footer{background:var(--navy);color:#cfd6e6;padding:30px 0 90px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer a{color:#fff}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.dock a{flex:1;text-align:center;padding:12px 4px;font-weight:700;text-decoration:none;color:var(--navy);font-size:15px}
+.dock a.start{background:var(--gold)}
+@media(min-width:900px){.dock{display:none}footer{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#C9A961" stroke-width="2.5"/><ellipse cx="20" cy="20" rx="7.5" ry="17" fill="none" stroke="#1B2951" stroke-width="2"/><path d="M3.5 20h33" stroke="#1B2951" stroke-width="2"/></svg><span>Crisp Cares<small>Environmental Services</small></span></a>
+  <a class="btn btn-ghost hide-sm" href="sms:+12484038982">Text (248) 403-8982</a>
+  <a class="btn btn-gold" href="#portal" data-go="intake">Start care</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Care that shows up for your family.</h1>
+  <p>Home care, patient advocacy and hospital bedside support across Metro Detroit. Tell us what is going on, and a real person from our team will call you within 48 hours.</p>
+  <div class="ctas">
+    <a class="btn btn-gold" href="#portal" data-go="intake">Open my care file</a>
+    <a class="btn btn-ghost" href="#advocacy">Patient advocacy</a>
+  </div>
+  <ul class="promise"><li>A real person calls within 48 hours</li><li>Private, secure care file</li><li>Serving families since 2010</li></ul>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>How we can help</h2>
+  <p class="sub">Choose what fits today. You can change it any time, and we will talk it through together.</p>
+  <div class="cards">
+    <div class="card"><img src="https://images.unsplash.com/photo-1749065311606-fa115df115af?w=800&h=500&fit=crop&q=65" alt="A caring hand holding a patient's hand in a hospital bed" loading="lazy"><div class="in"><h3>Patient advocacy</h3><p>We go to care meetings with you, keep track of questions for the medical team and make sure your family's concerns are heard.</p><a href="#portal" data-go="advocacy">Request an advocate &rarr;</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1765222385397-6c2ea556086f?w=800&h=500&fit=crop&q=65" alt="A nurse talking with a patient in a hospital room" loading="lazy"><div class="in"><h3>Hospital bedside support</h3><p>Someone you can trust sitting with your loved one, so you can rest, go home, or take care of everything else.</p><a href="#portal" data-go="advocacy">Request bedside support &rarr;</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1773227055624-07b515ba87c5?w=800&h=500&fit=crop&q=65" alt="A caregiver helping an older woman stand with her walker at home" loading="lazy"><div class="in"><h3>Home care</h3><p>Companionship, meals, bathing and dressing, medication reminders, transportation and respite for family caregivers.</p><a href="#portal" data-go="intake">Start home care &rarr;</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1691139601099-932c01ec198b?w=800&h=500&fit=crop&q=65" alt="A nurse in blue scrubs checking a patient" loading="lazy"><div class="in"><h3>Transfers &amp; discharge</h3><p>Help with hospital placements, transfers, discharge planning, insurance and the paperwork that piles up.</p><a href="#portal" data-go="advocacy">Get help planning &rarr;</a></div></div>
+  </div>
+</div></section>
+
+<section class="block alt" id="advocacy"><div class="wrap split">
+  <div>
+    <h2>Patient advocacy &amp; hospital support</h2>
+    <p class="sub">A long hospital stay is a lot to carry. We stand beside your family so nothing falls through the cracks.</p>
+    <ul class="ticks">
+      <li>Go to care meetings and family conferences with you</li>
+      <li>Keep track of medications, treatments and questions for the team</li>
+      <li>Sit with your loved one so you can rest</li>
+      <li>Help with placements, transfers and discharge planning</li>
+      <li>Help with insurance, benefits and paperwork</li>
+      <li>Help set up the release the hospital needs to talk with us</li>
+    </ul>
+    <a class="btn btn-navy" href="#portal" data-go="advocacy">Request a patient advocate</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?w=1000&h=760&fit=crop&q=65" alt="A smiling caregiver leaning in to talk with an older woman" loading="lazy">
+</div></section>
+
+<section class="block"><div class="wrap">
+  <h2>What happens next</h2>
+  <p class="sub">The same simple path for every family.</p>
+  <ol class="steps">
+    <li><b>Open your care file</b><span>Answer what you comfortably can. It takes a few minutes.</span></li>
+    <li><b>Get your care file ID</b><span>It comes by email. Use it to upload documents or check status.</span></li>
+    <li><b>We call you</b><span>A real person from our team calls within 48 hours.</span></li>
+    <li><b>Your plan begins</b><span>We agree on the plan and schedule together, then care starts.</span></li>
+  </ol>
+</div></section>
+
+<section class="block alt" id="portal"><div class="wrap">
+  <h2>Your care portal</h2>
+  <p class="sub">Start here, or come back with your care file ID to upload documents, request a consultation, or check your status.</p>
+  <div class="tabs" role="tablist">
+    <button data-tab="intake" class="on">Start care</button>
+    <button data-tab="documents">Upload documents</button>
+    <button data-tab="booking">Request consultation</button>
+    <button data-tab="status">Check status</button>
+  </div>
+  <div id="note" class="note" role="status" aria-live="polite"></div>
+
+  <div class="panel on" id="p-intake">
+    <h3>Tell us about your loved one</h3>
+    <p class="intro">Answer what you comfortably can. Required fields are marked *.</p>
+    <form id="intakeForm" novalidate>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="grid">
+        <div><label for="f_clientName">Who needs care? *</label><input id="f_clientName" name="clientName" required></div>
+        <div><label for="f_age">Age</label><input id="f_age" name="age" inputmode="numeric"></div>
+        <div><label for="f_rel">Your relationship to them *</label><input id="f_rel" name="relationship" required placeholder="Daughter, spouse, guardian…"></div>
+        <div><label for="f_live">Where are they now?</label><select id="f_live" name="livingSituation"><option value="">Choose one</option><option>Own home</option><option>With family</option><option>Facility</option><option>Hospital / rehabilitation</option><option>Other</option></select></div>
+        <div class="full"><label for="f_addr">Care address</label><input id="f_addr" name="address" placeholder="Home address, or the hospital address"></div>
+        <div><label for="f_city">City</label><input id="f_city" name="city"></div>
+        <div class="grid"><div><label for="f_state">State</label><input id="f_state" name="state" value="MI" maxlength="2"></div><div><label for="f_zip">ZIP</label><input id="f_zip" name="zip" inputmode="numeric"></div></div>
+        <fieldset class="full"><legend>What kind of help is needed?</legend><div id="serviceChecks" class="checks"></div><div style="margin-top:10px"><input name="otherService" placeholder="Other care needs" aria-label="Other care needs"></div></fieldset>
+
+        <fieldset class="full adv" id="advSection"><legend>Patient advocacy &amp; hospital support <span class="tag">Optional</span></legend>
+          <p class="intro" style="margin:0 0 12px">Fill this in if your loved one is in the hospital or you would like a patient advocate. Answer what you comfortably can. We will go over the rest together on the phone.</p>
+          <div class="grid">
+            <div><label for="a1">Hospital or facility (name, unit, room)</label><input id="a1" name="adv_facility" placeholder="Hospital, unit / floor, room"></div>
+            <div><label for="a2">Date admitted</label><input id="a2" type="date" name="adv_admitDate"></div>
+            <div><label for="a3">Is the patient 18 or older?</label><select id="a3" name="adv_patientAdult"><option value="">Choose one</option><option>Yes, 18 or older</option><option>No, under 18</option></select></div>
+            <div><label for="a4">Who makes medical decisions for the patient?</label><input id="a4" name="adv_decisionMaker" placeholder="The patient, parent, guardian, health care POA…"></div>
+            <div><label for="a5">Has a release been signed so the hospital can talk with us?</label><select id="a5" name="adv_releaseOnFile"><option value="">Choose one</option><option>Yes</option><option>No — please help us set it up</option><option>Not sure</option></select></div>
+            <div><label for="a6">Upcoming care meetings or family conferences</label><input id="a6" name="adv_meetingTimes" placeholder="Day and time, if known"></div>
+            <div class="full"><label for="a7">Doctors, nurses, or coordinators we should work with</label><textarea id="a7" name="adv_careTeam" placeholder="Names and roles, if you have them"></textarea></div>
+            <div class="full"><label for="a8">What do you need help with most right now?</label><textarea id="a8" name="adv_helpMost" placeholder="For example: understanding the care plan, keeping track of medications and treatments, questions for the medical team, insurance or paperwork, transfer or discharge planning, someone to sit with your loved one"></textarea></div>
+            <div class="full"><label for="a9">Bedside support: days and hours you would like someone there</label><input id="a9" name="adv_bedsideHours" placeholder="For example: weekday evenings 6–10 PM, or overnight"></div>
+          </div>
+        </fieldset>
+
+        <div><label for="f_hpw">Hours per week</label><input id="f_hpw" name="hoursPerWeek" inputmode="numeric"></div>
+        <div><label for="f_dpw">Days per week</label><input id="f_dpw" name="daysPerWeek" inputmode="numeric"></div>
+        <div class="full"><label for="f_sched">Preferred days / times</label><textarea id="f_sched" name="scheduleNotes"></textarea></div>
+        <div><label for="f_start">When should care begin?</label><input id="f_start" type="date" name="startDate"></div>
+        <div><label for="f_urg">How urgent is the need?</label><select id="f_urg" name="urgency"><option>Planning ahead</option><option>Within 30 days</option><option>Within 1–2 weeks</option><option>As soon as possible</option></select></div>
+        <div class="full"><label for="f_cond">Conditions, mobility limits, or memory changes we should understand</label><textarea id="f_cond" name="conditions"></textarea></div>
+        <div><label for="f_hosp">Recent hospital stay?</label><select id="f_hosp" name="hospitalStay"><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+        <div><label for="f_pets">Pets in the home?</label><input id="f_pets" name="pets" placeholder="No, or type of pet"></div>
+
+        <div><label for="f_cn">Main family contact *</label><input id="f_cn" name="contactName" required autocomplete="name"></div>
+        <div><label for="f_cp">Phone *</label><input id="f_cp" type="tel" name="contactPhone" required autocomplete="tel"></div>
+        <div><label for="f_ce">Email *</label><input id="f_ce" type="email" name="contactEmail" required autocomplete="email"></div>
+        <div><label for="f_bt">Best time to reach you</label><input id="f_bt" name="bestContactTime"></div>
+        <div><label for="f_cm">Preferred contact</label><select id="f_cm" name="contactMethod"><option>Phone call</option><option>Text message</option><option>Email</option></select></div>
+        <fieldset class="full"><legend>How will care be paid for?</legend><div class="checks">
+          <label><input type="checkbox" name="funding" value="Private pay">Private pay</label>
+          <label><input type="checkbox" name="funding" value="Medicaid">Medicaid</label>
+          <label><input type="checkbox" name="funding" value="Health insurance">Health insurance</label>
+          <label><input type="checkbox" name="funding" value="Long-term-care insurance">Long-term-care insurance</label>
+          <label><input type="checkbox" name="funding" value="VA benefits">VA benefits</label>
+          <label><input type="checkbox" name="funding" value="Waiver program">Waiver program</label>
+          <label><input type="checkbox" name="funding" value="Not sure">Not sure</label>
+        </div></fieldset>
+        <div class="full"><label for="f_ins">Insurance / benefits details</label><textarea id="f_ins" name="insuranceDetails"></textarea></div>
+        <div class="full"><label class="consent"><input type="checkbox" name="consent" required> <span>I consent to Crisp Cares contacting me about this care inquiry. I understand this portal is not for emergencies. In an emergency, call 911. *</span></label></div>
+      </div>
+      <div class="actions"><button class="btn btn-navy" type="submit">Open my care file</button><span class="spin">Opening your care file…</span></div>
+    </form>
+  </div>
+
+  <div class="panel" id="p-documents">
+    <h3>Upload documents</h3>
+    <p class="intro">Nothing here holds up getting started. Upload only what you have handy. Up to 8 MB per file.</p>
+    <form id="docForm" novalidate><div class="grid">
+      <div><label for="d1">Care file ID *</label><input id="d1" name="caseId" required placeholder="CC-YYYYMMDD-001"></div>
+      <div><label for="d2">Document type *</label><select id="d2" name="category" required><option>Insurance &amp; benefits card</option><option>Physician order / discharge paper</option><option>Medication list</option><option>Power of attorney / guardianship</option><option>HIPAA authorization / medical release</option><option>Hospital records / care plan</option><option>Emergency contacts</option><option>Other</option></select></div>
+      <div class="full"><label for="d3">Choose a PDF, photo, or Word file *</label><input id="d3" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.docx,image/*" required></div>
+      <div class="full"><label for="d4">Notes</label><textarea id="d4" name="notes"></textarea></div>
+    </div><div class="actions"><button class="btn btn-navy" type="submit">Upload securely</button><span class="spin">Uploading…</span></div></form>
+  </div>
+
+  <div class="panel" id="p-booking">
+    <h3>Request a consultation</h3>
+    <p class="intro">Pick a time that works for you. Our team confirms it with you personally.</p>
+    <form id="bookingForm" novalidate><div class="grid">
+      <div><label for="b1">Care file ID *</label><input id="b1" name="caseId" required></div>
+      <div><label for="b2">Consultation type *</label><select id="b2" name="consultationType" required><option>Phone</option><option>Video</option><option>In-home</option><option>At the hospital</option></select></div>
+      <div><label for="b3">Preferred date *</label><input id="b3" type="date" name="consultationDate" required></div>
+      <div><label for="b4">Preferred time *</label><input id="b4" type="time" name="consultationTime" required></div>
+      <div class="full"><label for="b5">Anything we should know first?</label><textarea id="b5" name="consultationNotes"></textarea></div>
+    </div><div class="actions"><button class="btn btn-navy" type="submit">Request consultation</button><span class="spin">Sending…</span></div></form>
+  </div>
+
+  <div class="panel" id="p-status">
+    <h3>Check your status</h3>
+    <p class="intro">Use the care file ID from your email and the email you gave us.</p>
+    <form id="statusForm" novalidate><div class="grid">
+      <div><label for="s1">Care file ID *</label><input id="s1" name="caseId" required></div>
+      <div><label for="s2">Contact email *</label><input id="s2" type="email" name="email" required></div>
+    </div><div class="actions"><button class="btn btn-navy" type="submit">Check status</button><span class="spin">Checking…</span></div></form>
+    <div id="statusResult"></div>
+  </div>
+
+  <div class="help">Need a hand with the form? <a class="btn btn-line" href="tel:+12484038982">Call (248) 403-8982</a><a class="btn btn-line" href="sms:+12484038982">Text us</a><a class="btn btn-line" href="mailto:crispcareses@gmail.com">Email us</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b style="color:#fff">Crisp Cares Environmental Services</b><br>Southfield, West Bloomfield and Metro Detroit, Michigan<br>(248) 403-8982 · <a href="mailto:crispcareses@gmail.com">crispcareses@gmail.com</a></span>
+  <span>Your information is kept private and used only to coordinate your family's care.<br>This portal is not for emergencies. In an emergency, call 911.<br><a href="../">Crisp Cares home</a> · <a href="../home-care/">Home care</a> · <a href="../medical-support/">Medical support</a></span>
+</div></footer>
+<nav class="dock" aria-label="Contact"><a href="tel:+12484038982">Call</a><a href="sms:+12484038982">Text</a><a class="start" href="#portal" data-go="intake">Start care</a></nav>
+
+<script>
+(function(){
+  var EXEC='https://script.google.com/macros/s/AKfycbykXF0dOEEBjc0J3ABtTV6Wss0jFITlQ8_NmdfMh2hyO8P5pgwuWGralyfg59bQ-CNXfA/exec';
+  var SERVICES=['Companionship','Meal preparation','Light housekeeping','Mobility assistance','Bathing / dressing','Medication reminders','Transportation','Memory care support','Respite care','Patient advocacy','Hospital bedside companion / sitter','Care team meetings & medical questions','Medication & treatment tracking','Hospital placement, transfer & discharge planning','Insurance, benefits & paperwork help','Other'];
+  var ADV_SERVICES=['Patient advocacy','Hospital bedside companion / sitter','Care team meetings & medical questions'];
+  var STAGES=['Received','Care Questionnaire','Documents In','Consultation Scheduled','Care Plan Drafted','Caregiver Matched','Care Begins'];
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function note(html,ok){var n=$('#note');n.className='note '+(ok?'ok':'bad');n.innerHTML=html;n.scrollIntoView({behavior:'smooth',block:'center'})}
+  function call(action,payload,extra){
+    var body={bridge:'intake',action:action,payload:payload||{}};for(var k in (extra||{}))body[k]=extra[k];
+    return fetch(EXEC,{method:'POST',body:JSON.stringify(body),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'Something went wrong. Please call or text (248) 403-8982.');return j.result});
+  }
+  function renderServices(list){$('#serviceChecks').innerHTML=list.map(function(x){return '<label><input type="checkbox" name="services" value="'+esc(x)+'"> '+esc(x)+'</label>'}).join('')}
+  renderServices(SERVICES);
+  var today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  ['startDate','consultationDate'].forEach(function(n){$$('input[name='+n+']').forEach(function(i){i.min=today})});
+  function tab(name){$$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===name)});$$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+name)});$('#note').className='note'}
+  $$('.tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.tab)}});
+  function goAdvocacy(){tab('intake');ADV_SERVICES.forEach(function(v){var c=$('#serviceChecks input[value="'+v+'"]');if(c)c.checked=true});var ls=$('select[name=livingSituation]');if(ls&&!ls.value)ls.value='Hospital / rehabilitation';setTimeout(function(){$('#advSection').scrollIntoView({behavior:'smooth',block:'start'})},250)}
+  $$('[data-go]').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.go==='advocacy')goAdvocacy();else tab('intake')})});
+  var q=new URLSearchParams(location.search);
+  if(q.get('go')==='advocacy'||location.hash==='#start-advocacy')setTimeout(goAdvocacy,300);
+  if(q.get('tab'))tab(q.get('tab'));
+  if(q.get('case'))$$('input[name=caseId]').forEach(function(i){i.value=q.get('case')});
+  // keep the live service list in sync with the app (falls back to the list above)
+  call('config').then(function(c){if(c&&c.services&&c.services.length){var checked=$$('#serviceChecks input:checked').map(function(i){return i.value});renderServices(c.services);checked.forEach(function(v){var x=$('#serviceChecks input[value="'+v+'"]');if(x)x.checked=true})}}).catch(function(){});
+  function formData(f){var o={};$$('input,select,textarea',f).forEach(function(el){if(!el.name||el.type==='file')return;if(el.type==='checkbox'){if(el.name==='consent')o.consent=el.checked;else if(el.checked)(o[el.name]=o[el.name]||[]).push(el.value);return}o[el.name]=el.value});return o}
+  function busy(f,on){f.classList.toggle('busy',on);$$('button',f).forEach(function(b){b.disabled=on})}
+  function need(f){var bad=$$('[required]',f).filter(function(el){return el.type==='checkbox'?!el.checked:!String(el.value).trim()});if(bad.length){bad[0].focus();note('Please complete the required fields marked with *.',false);return false}return true}
+  $('#intakeForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;var p=formData(f);if(p.website)return;var adv={};Object.keys(p).forEach(function(k){if(k.indexOf('adv_')===0){adv[k.slice(4)]=p[k];delete p[k]}});p.services=p.services||[];p.funding=p.funding||[];delete p.website;
+    busy(f,true);call('submitIntake',p,{advocacy:adv}).then(function(r){busy(f,false);f.reset();renderServices(SERVICES);$$('input[name=caseId]').forEach(function(i){i.value=r.caseId});note('<b>Your care file is open.</b> Your care file ID is <b>'+esc(r.caseId)+'</b>. We sent it to your email too. A real person from our team will call you within 48 hours. If you have documents handy, you can upload them now.',true);tab('documents');$('#note').className='note ok'}).catch(function(err){busy(f,false);note(esc(err.message),false)})};
+  $('#docForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;var file=f.file.files[0];if(!file)return note('Choose a file to upload.',false);if(file.size>8*1024*1024)return note('That file is larger than 8 MB. Please choose a smaller file or text us a photo.',false);
+    var rd=new FileReader();rd.onload=function(){var p=formData(f);p.fileName=file.name;p.mimeType=file.type||'application/octet-stream';p.base64=String(rd.result).split(',')[1];busy(f,true);call('uploadDocument',p).then(function(r){busy(f,false);f.file.value='';f.notes.value='';note('Received: <b>'+esc(r.fileName)+'</b>. You can upload another.',true)}).catch(function(err){busy(f,false);note(esc(err.message),false)})};rd.onerror=function(){note('We could not read that file.',false)};rd.readAsDataURL(file)};
+  $('#bookingForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;busy(f,true);call('requestConsultation',formData(f)).then(function(r){busy(f,false);f.reset();note(esc(r.message||'Your request was received.'),true)}).catch(function(err){busy(f,false);note(esc(err.message),false)})};
+  $('#statusForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;busy(f,true);call('getStatus',formData(f)).then(function(r){busy(f,false);var st=r.stages||STAGES;$('#statusResult').innerHTML='<p style="margin:16px 0 4px"><b>'+esc(r.clientName)+'</b> · '+esc(r.caseId)+'</p><p style="margin:0">Current step: <b>'+esc(r.status)+'</b>'+(r.consultation&&r.consultation.date?' · Consultation: '+esc(r.consultation.type)+' '+esc(r.consultation.date)+' '+esc(r.consultation.time):'')+'</p><div class="journey">'+st.map(function(s,i){return '<span class="'+(i<=r.stageIndex?'done':'')+'">'+(i+1)+'. '+esc(s)+'</span>'}).join('')+'</div>'}).catch(function(err){busy(f,false);note(esc(err.message),false)})};
+})();
+</script>
+</body>
+</html>
