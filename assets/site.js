@@ -29,7 +29,7 @@
     }).join('') + '</div>';
   } else {
     h += '<div class="hero-ctas"><a class="btn btn-solid" href="' + esc(P.book.url) + '">' + esc(P.book.label) + '</a>' +
-      '<a class="btn btn-ghost" href="#fit">Take the 30-second fit check</a></div>';
+      (P.quiz ? '<a class="btn btn-ghost" href="#fit">Take the 30-second fit check</a>' : (P.extra && P.extra[0] && P.extra[0].id ? '<a class="btn btn-ghost" href="#' + esc(P.extra[0].id) + '">See what we do</a>' : '')) + '</div>';
   }
   if (P.facts) h += '<ul class="facts">' + P.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
   if (P.alt) h += '<p class="hero-alt"><a class="btn btn-ghost" href="' + esc(P.alt.url) + '">' + esc(P.alt.label) + '</a></p>';
@@ -44,6 +44,13 @@
       '<div id="qbody"></div><div class="result" id="qres" aria-live="polite"></div></div></div></section>';
   }
 
+  // extra sections (Dec 22 2026): authored blocks such as "what we do" cards and comparison tables
+  if (P.extra) {
+    P.extra.forEach(function (x, k) {
+      h += '<section class="block' + (k % 2 ? ' alt' : '') + '"' + (x.id ? ' id="' + esc(x.id) + '"' : '') + '><div class="wrap"><h2>' + esc(x.title) + '</h2>' +
+        (x.sub ? '<p class="sub">' + esc(x.sub) + '</p>' : '') + (x.html || '') + '</div></section>';
+    });
+  }
   // steps
   if (P.steps) {
     h += '<section class="block alt"><div class="wrap"><h2>What happens next</h2><p class="sub">' + esc(P.stepsIntro || '') + '</p>' +

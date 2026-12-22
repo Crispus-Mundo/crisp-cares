@@ -167,3 +167,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .pick.has-img i { top: 160px; }
 .hero.with-photo .picker, .hero.with-photo .facts { grid-column: 1 / -1; }
 .hero.with-photo .picker { margin-top: 28px; }
+
+/* ---------- extra blocks (Dec 22 2026) ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 18px; }
+.cards .c { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.cards .c b { display: block; font-family: var(--display); font-size: 22px; color: var(--navy); margin-bottom: 4px; }
+.cards .c span { color: var(--muted); font-size: 15px; }
+.compare { width: 100%; border-collapse: collapse; margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15px; }
+.compare th, .compare td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compare thead th { background: var(--navy); color: var(--paper); font-weight: 600; }
+.compare td.us { background: var(--gold-wash); font-weight: 600; color: var(--ink); }
+.compare tr:last-child td { border-bottom: 0; }
+.note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+@media (max-width: 640px) { .compare { font-size: 14px; } .compare th, .compare td { padding: 10px; } }
