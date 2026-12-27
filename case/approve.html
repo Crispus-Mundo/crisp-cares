@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Crisp Cares · Approve</title>
+<link rel="icon" href="../assets/brand/crisp-cares-logo-96.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F1EA;font-family:Figtree,Arial,sans-serif;color:#1B2951}
+.card{max-width:520px;margin:40px auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 6px 24px rgba(27,41,81,.12)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top img{width:48px;height:48px;border-radius:12px}
+h1{font-family:Cinzel,serif;font-size:22px;margin:0}
+p{font-size:18px;line-height:1.5}
+.what{background:#F4F1EA;border-radius:12px;padding:14px;font-weight:600}
+button{width:100%;font:700 19px Figtree,Arial;padding:16px;border:0;border-radius:14px;background:#1B2951;color:#fff;margin-top:14px}
+button:disabled{opacity:.5}
+.ok{color:#1e7a46}.bad{color:#a3262a}
+.small{font-size:14px;color:#5b6478}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><img src="../assets/brand/crisp-cares-logo-96.png" alt=""><h1>Crisp Cares</h1></div>
+  <p id="msg">Checking this link…</p>
+  <div id="what" class="what" hidden></div>
+  <button id="go" hidden>Approve and send</button>
+  <p class="small">Nothing is sent until you tap the button. This page shows no health information.</p>
+</div>
+<script>
+var EXEC='https://script.google.com/macros/s/AKfycbykXF0dOEEBjc0J3ABtTV6Wss0jFITlQ8_NmdfMh2hyO8P5pgwuWGralyfg59bQ-CNXfA/exec';
+var q={};(location.hash||'').replace(/^#/,'').split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
+try{history.replaceState(null,'',location.pathname)}catch(e){}
+var msg=document.getElementById('msg'),what=document.getElementById('what'),go=document.getElementById('go');
+function call(action){return fetch(EXEC,{method:'POST',body:JSON.stringify({bridge:'intake',action:action,payload:{a:q.a,id:q.id,t:q.t}}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'Something went wrong.');return j.result})}
+function say(t,c){msg.textContent=t;msg.className=c||''}
+if(!q.a||!q.id||!q.t){say('This link is not complete. Open it again from the approval email.','bad')}
+else call('cmApproveInfo').then(function(r){
+  if(!r||r.ok===false){say('This link is not valid. Use the newest approval email.','bad');return}
+  say('Please confirm:');what.textContent=r.what;what.hidden=false;
+  if(q.a==='pk')go.textContent='Make the attorney file';else if(q.a==='all')go.textContent='Approve and send all';
+  go.hidden=false;
+}).catch(function(){say('We could not reach Crisp Cares. Check your signal and open the link again.','bad')});
+go.onclick=function(){go.disabled=true;go.textContent='Working…';
+  call('cmApprove').then(function(r){say(r&&r.msg?r.msg:'Done.','ok');go.hidden=true})
+  .catch(function(e){say('Not done: '+(e.message||e),'bad');go.disabled=false;go.textContent='Try again'})};
+</script>
+</body>
+</html>
