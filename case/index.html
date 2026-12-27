@@ -96,6 +96,26 @@ details li{margin:6px 0;font-size:16px}
 .confetti{position:fixed;pointer-events:none;width:9px;height:9px;border-radius:2px;z-index:99;animation:fall 1s ease-out forwards}
 @keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
 .need{border:2px dashed var(--gold);border-radius:14px;padding:12px;margin:8px 0;background:#fffbf1;font-size:16px}
+/* team, bills, lists */
+.who{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;background:#fff}
+.who .av{flex:0 0 46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#3d5ba8);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.who .nm{font-weight:700;color:var(--navy)}.who .rl{font-size:13px;color:var(--muted)}
+.who .acts{margin-left:auto;display:flex;gap:6px}.who .acts a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--cream);border:1px solid var(--line);text-decoration:none;font-size:18px}
+.who.off{opacity:.55}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.strip a,.strip button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font:inherit;font-size:14px;text-decoration:none;color:var(--navy);font-weight:600;cursor:pointer}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.tools a,.tools button{border:0;border-radius:16px;padding:14px;font:inherit;font-weight:700;font-size:15px;text-align:left;text-decoration:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1B2951,#33509a);min-height:78px}
+.tools .g{background:linear-gradient(135deg,#a8853d,#C9A961);color:#1B2951}.tools small{display:block;font-weight:400;opacity:.85;font-size:12px;margin-top:4px}
+.bill{border:1px solid var(--line);border-left:6px solid #9aa3b8;border-radius:14px;padding:12px;margin:8px 0;background:#fff;font-size:15px}
+.bill.late{border-left-color:var(--bad)}.bill.paid{border-left-color:var(--ok)}.bill.openb{border-left-color:var(--gold)}
+.bill b{color:var(--navy)}.bill .amt{float:right;font-weight:700}
+.med{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;background:#fff}
+.med .pill{flex:0 0 40px;height:40px;border-radius:12px;background:#eef2fb;display:grid;place-items:center;font-size:20px}
+.med.check{background:#fffaf0}.med .tag{font-size:12px;font-weight:700;color:var(--warn)}
+.cov{background:#eef6f1;border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ok);margin:8px 0}
+.cov.bad{background:#fbeaea;color:var(--bad)}
+.docg h3{margin-top:14px}
 footer{max-width:760px;margin:auto;padding:10px 16px 40px;color:var(--muted);font-size:13px}
 .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
@@ -213,12 +233,14 @@ footer{max-width:760px;margin:auto;padding:10px 16px 40px;color:var(--muted);fon
 <section id="dash" class="hidden">
   <div class="card hidden"><h1 id="hello">Your case</h1></div><p class="muted" style="margin:0 0 10px">Care file <b id="caseId"></b> · update email every morning</p>
   <div class="tabs">
-    <button data-t="map" class="on">⭐ My case</button><button data-t="today">Today</button><button data-t="appts">Appointments</button><button data-t="docs">Doctors</button><button data-t="meds">Medicines</button><button data-t="slips">Work slips</button><button data-t="forms">Monthly forms</button><button data-t="upload">Send papers</button><button data-t="guide">Your benefits guide</button><button data-t="info">My info</button>
+    <button data-t="map" class="on">⭐ My case</button><button data-t="today">Today</button><button data-t="appts">Appointments</button><button data-t="docs">Doctors</button><button data-t="meds">Medicines</button><button data-t="team">Team</button><button data-t="bills">Bills</button><button data-t="slips">Work slips</button><button data-t="forms">Monthly forms</button><button data-t="upload">Send papers</button><button data-t="guide">Your benefits guide</button><button data-t="info">My info</button>
   </div>
 
   <div class="panel on" id="p-map">
     <div class="hero"><div class="ring" id="ring"><b id="ringPct">0%</b></div><div><h1 id="mapHello">Your case</h1><p id="mapSub">Every step you finish moves your case forward.</p><div class="badges" id="badges"></div></div></div>
     <div id="nextUp"></div>
+    <div class="tools" id="tools"></div>
+    <div class="card"><h2>Your care team</h2><div class="strip" id="careStrip"></div><div id="covLine"></div></div>
     <div class="card"><h2>Your claims</h2><p class="muted">Tap a claim to see where it stands.</p><div id="matters"></div></div>
     <div class="card"><h2>Your steps</h2><div id="steps"></div></div>
     <div class="card"><h2>Timeline</h2><div class="tl" id="timeline"></div></div>
@@ -232,15 +254,45 @@ footer{max-width:760px;margin:auto;padding:10px 16px 40px;color:var(--muted);fon
     <label class="f">What for?</label><input id="apWhy" placeholder="Example: physical therapy">
     <button class="btn wide" id="apAdd">Add appointment</button><div id="apList"></div></div></div>
 
-  <div class="panel" id="p-docs"><div class="card"><h2>Your doctors</h2>
+  <div class="panel" id="p-docs"><div class="card"><h2>Your doctors</h2><div id="dvList"></div>
+    <details><summary>+ Add a doctor or therapist</summary>
     <label class="f">Name</label><input id="dvName"><label class="f">Type of doctor</label><input id="dvSpec" placeholder="Example: chiropractor, neurologist, physical therapy">
     <div class="row2"><div><label class="f">Phone</label><input id="dvPhone" type="tel"></div><div><label class="f">Address</label><input id="dvAddr"></div></div>
-    <button class="btn wide" id="dvAdd">Add doctor</button><div id="dvList"></div></div></div>
+    <button class="btn wide" id="dvAdd">Add doctor</button></details></div></div>
 
-  <div class="panel" id="p-meds"><div class="card"><h2>Your medicines</h2>
+  <div class="panel" id="p-meds"><div class="card"><h2>Your medicines</h2><p class="muted">Bring this list to every visit. Ask your doctor or pharmacist before mixing pain medicines.</p><div id="mdList"></div>
+    <details><summary>+ Add a medicine</summary>
     <label class="f">Medicine name</label><input id="mdName"><div class="row2"><div><label class="f">How much</label><input id="mdDose" placeholder="Example: 1 pill, 400 mg"></div><div><label class="f">When</label><input id="mdTimes" placeholder="Example: morning and night"></div></div>
     <label class="f">Doctor who prescribed it</label><input id="mdBy">
-    <button class="btn wide" id="mdAdd">Add medicine</button><div id="mdList"></div></div></div>
+    <button class="btn wide" id="mdAdd">Add medicine</button></details></div></div>
+
+  <div class="panel" id="p-team"><div class="card"><h2>Your team</h2><p class="muted">Tap to call, text or email. Ask for answers in writing.</p><div id="teamList"></div>
+    <details><summary>+ Add a contact</summary>
+    <label class="f">Role</label><select id="ctRole"><option>Attorney</option><option>Paralegal / firm staff</option><option>Insurance adjuster</option><option>Case manager</option><option>Doctor's office</option><option>Family helper</option><option>Other</option></select>
+    <label class="f">Name</label><input id="ctName"><label class="f">Company / firm</label><input id="ctOrg">
+    <div class="row2"><div><label class="f">Phone</label><input id="ctPhone" type="tel"></div><div><label class="f">Email</label><input id="ctEmail" type="email"></div></div>
+    <button class="btn wide" id="ctAdd">Save contact</button></details></div></div>
+
+  <div class="panel" id="p-bills"><div class="card"><h2>Bills — getting paid</h2>
+    <p class="muted">For your doctors, therapists, helpers and your case manager. Insurance must pay within 30 days of reasonable proof, or interest is owed (12% a year). Track every bill here so nothing slips.</p>
+    <div id="billList"></div>
+    <details><summary>+ Add a bill</summary>
+    <label class="f">Who sent the bill?</label><input id="blProv" list="provList">
+    <label class="f">For what?</label><input id="blSvc" placeholder="Example: massage therapy, case management">
+    <div class="row2"><div><label class="f">Service from</label><input type="date" id="blFrom"></div><div><label class="f">To</label><input type="date" id="blTo"></div></div>
+    <div class="row2"><div><label class="f">Amount</label><input id="blAmt" inputmode="decimal" placeholder="$"></div><div><label class="f">Doctor's order on file?</label><input id="blOrder" placeholder="Example: Dr. Michel 11/24/26"></div></div>
+    <div class="row2"><div><label class="f">Sent to insurance on</label><input type="date" id="blSent"></div><div><label class="f">How?</label><select id="blHow"><option></option><option>Fax (keep confirmation)</option><option>Email</option><option>Certified mail</option><option>Online portal</option><option>Through the attorney</option></select></div></div>
+    <label class="f">Status</label><select id="blStatus"><option>Sent — waiting</option><option>Not sent yet</option><option>Denied — appealing</option><option>Partly paid</option><option>Paid in full</option></select>
+    <button class="btn wide" id="blAdd">Save bill</button></details>
+    <details><summary>✅ Before you send a bill (checklist)</summary><ul>
+      <li>A doctor's order or prescription that covers the dates of service, signed and dated before or on the first visit.</li>
+      <li>The claim number, the injured person's name and date of birth, and the date of the accident on every page.</li>
+      <li>Diagnosis codes (ICD-10) that match the order; for medical providers, a CMS-1500 form or itemized invoice with procedure codes.</li>
+      <li>Send to the right adjuster or claims address. While the case is in a lawsuit, also send a copy to the injured person's attorney so it is part of the case.</li>
+      <li>Keep proof you sent it: fax confirmation page, email copy, or certified-mail receipt. A missing fax confirmation is the most common reason a bill gets "lost".</li>
+      <li>Mark your calendar for day 31. No payment or written reason? Follow up in writing and keep a copy.</li>
+      <li>Bills must be sent within one year of the service date.</li>
+    </ul></details></div></div>
 
   <div class="panel" id="p-slips"><div class="card"><h2>Work slips and doctor orders</h2>
     <p>Your work-loss and help-at-home money depends on these. Every time a doctor gives you a slip, take a picture of it here. <b>Do not let one run out</b> — ask for the next one before the end date.</p>
@@ -264,8 +316,8 @@ footer{max-width:760px;margin:auto;padding:10px 16px 40px;color:var(--muted);fon
     <div id="cfDone"></div></div></div>
 
   <div class="panel" id="p-upload"><div class="card"><h2>Send us papers</h2><p>Take a picture or choose a file. It goes into your private care file.</p><div id="needList"></div>
-    <label class="f">What is it?</label><select id="upCat"><option>Auto policy declarations page</option><option>Health insurance benefits summary</option><option>PIP benefits summary / explanation of benefits</option><option>Auto insurance card / policy</option><option>Police / crash report</option><option>Letter from the insurance company</option><option>Denial letter</option><option>Medical bill</option><option>Doctor notes / records</option><option>Pay stubs / proof of wages</option><option>Attorney paperwork</option><option>Other</option></select>
-    <label class="btn gold wide"><input id="upFile" type="file" accept="image/*,application/pdf" class="hidden">📷 Choose picture or file</label><div id="upList"></div></div></div>
+    <label class="f">What is it?</label><select id="upCat"><optgroup label="Insurance & billing"><option>Auto policy declarations page</option><option>Health insurance benefits summary</option><option>PIP benefits summary / explanation of benefits</option><option>Auto insurance card / policy</option><option>Letter from the insurance company</option><option>Pay stubs / proof of wages</option></optgroup><optgroup label="Medical papers"><option>Doctor notes / records</option><option>Medical bill</option><option>Referral / prescription</option><option>Hospital / ER visit</option><option>After visit summary</option></optgroup><optgroup label="Court & legal papers"><option>Attorney paperwork</option><option>Court papers / lawsuit filing</option><option>Denial letter</option><option>Settlement / release papers</option><option>Fee agreement</option><option>Police / crash report</option></optgroup><optgroup label="Other"><option>Other</option></optgroup></select>
+    <label class="btn gold wide"><input id="upFile" type="file" accept="image/*,application/pdf" class="hidden">📷 Choose picture or file</label><div id="upList"></div><div id="docGroups" class="docg"></div></div></div>
 
   <div class="panel" id="p-guide"><div class="card" id="guide"></div></div>
 
@@ -379,11 +431,29 @@ $('#idPhoto').onchange=function(){var file=this.files[0];if(!file)return;note('R
 function openDash(caseId,dash){show('dash');$('#caseId').textContent=caseId;$('#hello').textContent='Hi '+String(state.p.name||'').split(' ')[0];render(dash);renderGuide();cfSetup();
   var m=new Date();m.setMonth(m.getMonth()-1);$('#cfMonth').value=m.toISOString().slice(0,7)}
 $$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});$$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.t)});if(b.dataset.t==='forms')cfPrefill();window.scrollTo(0,0)}});
-function go(action){action=String(action||'');if(/^tab:/.test(action)){tabTo(action.slice(4))}else if(/^upload:/.test(action)){tabTo('upload');var c=action.slice(7),sel=$('#upCat');if(![].some.call(sel.options,function(o){return o.text===c})){var o=document.createElement('option');o.text=c;sel.add(o,0)}sel.value=c;$('#upFile').click()}else if(/^url:/.test(action)){window.open(action.slice(4),'_blank','noopener')}else if(action==='call'){$('[data-callme]').click()}}
+function go(action){action=String(action||'');if(/^tab:/.test(action)){tabTo(action.slice(4))}else if(/^upload:/.test(action)){tabTo('upload');var c=action.slice(7),sel=$('#upCat');if(![].some.call(sel.options,function(o){return o.text===c})){var o=document.createElement('option');o.text=c;sel.add(o,0)}sel.value=c;$('#upFile').click()}else if(/^url:(tel|mailto):/.test(action)){location.href=action.slice(4)}else if(/^url:/.test(action)){var a=document.createElement('a');a.href=action.slice(4);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}else if(action==='call'){$('[data-callme]').click()}}
 function tabTo(t){var b=$('.tabs button[data-t="'+t+'"]');if(b)b.click()}
 function burst(el){var r=el.getBoundingClientRect(),cols=['#C9A961','#1B2951','#1f7a4d','#e8c87a'];for(var i=0;i<18;i++){var c=document.createElement('i');c.className='confetti';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';c.style.background=cols[i%4];c.style.setProperty('--dx',(Math.random()*200-100)+'px');c.style.setProperty('--dy',(Math.random()*-160-20)+'px');document.body.appendChild(c);setTimeout(function(x){x.remove()}.bind(null,c),1100)}}
 function actBtn(label,action){return action?'<button class="act" data-go="'+esc(action)+'">'+esc(label||'Open')+' →</button>':''}
-function renderMap(d){var steps=d.steps||[],done=steps.filter(function(s){return s.done==='Yes'}).length,pct=steps.length?Math.round(done*100/steps.length):0;
+function initials(n){return String(n||'?').replace(/^(Dr\.?|Mr\.?|Ms\.?)\s+/i,'').split(/\s+/).slice(0,2).map(function(x){return x[0]||''}).join('').toUpperCase()}
+function tel(p){return String(p||'').replace(/[^0-9+]/g,'')}
+function renderWho(list){return list.map(function(c){var ph=tel(c.phone);return '<div class="who'+(c.off?' off':'')+'"><div class="av">'+esc(initials(c.name))+'</div><div><div class="nm">'+esc(c.name)+'</div><div class="rl">'+esc(c.role||'')+'</div>'+(c.sub?'<div class="rl">'+esc(c.sub)+'</div>':'')+(c.phone?'<div class="rl">'+esc(c.phone)+'</div>':'')+'</div><div class="acts">'+(ph?'<a href="tel:'+esc(ph)+'" aria-label="Call">📞</a><a href="sms:'+esc(ph)+'" aria-label="Text">💬</a>':'')+(c.email?'<a href="mailto:'+esc(c.email)+'" aria-label="Email">✉️</a>':'')+'</div></div>'}).join('')}
+function renderExtras(d){
+  var L=d.links||{},tools='<button data-plan>📋 Make my game plan<small>Where things stand, proof, money, next steps — emailed to you</small></button>';
+  tools+=L.litigator?'<a class="g" href="'+esc(L.litigator)+'" target="_blank" rel="noopener">⚖️ Open AI Litigator<small>Court papers, analysis, filings</small></a>':'<a class="g" href="'+esc(L.signup||'#')+'" target="_blank" rel="noopener">⚖️ AI Litigator<small>Organize court papers ($39.99/mo)</small></a>';
+  if(L.litigatorFolder)tools+='<a href="'+esc(L.litigatorFolder)+'" target="_blank" rel="noopener">📁 Court papers folder<small>Opens in Google Drive</small></a>';
+  tools+='<button data-go="tab:bills">💵 Bills &amp; payments<small>'+((d.bills||[]).filter(function(b){return b.open}).length)+' open</small></button>';
+  $('#tools').innerHTML=tools;
+  $$('[data-plan]').forEach(function(b){b.onclick=function(){b.disabled=true;call('cmGamePlan',{token:TOKEN}).then(function(r){b.disabled=false;note(esc(r.message),true)}).catch(function(e){b.disabled=false;note(esc(e.message),false)})}});
+  var team=(d.providers||[]).filter(function(p){return p.status!=='Inactive'}).slice(0,8);
+  $('#careStrip').innerHTML=team.map(function(p){var ph=tel(p.phone);return ph?'<a href="tel:'+esc(ph)+'">📞 '+esc(p.name)+'</a>':'<button data-go="tab:docs">'+esc(p.name)+'</button>'}).join('')+'<button data-go="tab:team">👥 Legal team</button>';
+  var c=d.coverage||{};$('#covLine').innerHTML=c.end?'<div class="cov'+((c.gaps||[]).length||c.end<d.today?' bad':'')+'">Doctor slips on file cover '+esc(nice(c.start))+' – '+esc(nice(c.end))+((c.gaps||[]).length?' · '+c.gaps.length+' gap(s) — see Today':' · no gaps')+'</div>':'';
+  $('#teamList').innerHTML=renderWho((d.contacts||[]).map(function(x){return{name:x.name,role:[x.role,x.org].filter(Boolean).join(' · '),phone:x.phone,email:x.email,sub:x.notes,off:/former|no longer/i.test(x.role+' '+x.notes)}}))||'<p class="muted">No contacts saved yet.</p>';
+  $('#billList').innerHTML=(d.bills||[]).map(function(b){var cls=!b.open?'paid':b.overdue?'late':'openb';return '<div class="bill '+cls+'"><span class="amt">'+esc(b.amount||'')+'</span><b>'+esc(b.provider)+'</b><br>'+esc(b.service||'')+'<br><span class="muted">'+esc(b.status||'')+(b.sentOn?' · sent '+esc(nice(b.sentOn))+(b.sentHow?' by '+esc(b.sentHow):''):' · not marked sent')+(b.dueBy&&b.open?' · due by '+esc(nice(b.dueBy)):'')+'</span>'+(b.overdue?'<br><b style="color:var(--bad)">'+b.daysLate+' days late · est. interest $'+esc(b.interest)+'</b>':'')+(b.orderOnFile?'<br>Order on file: '+esc(b.orderOnFile):'')+(b.notes?'<br><span class="muted">'+esc(b.notes)+'</span>':'')+'</div>'}).join('')||'<p class="muted">No bills tracked yet.</p>';
+  var g={};(d.docs||[]).forEach(function(x){(g[x.group]=g[x.group]||[]).push(x)});
+  $('#docGroups').innerHTML=['Medical','Court & legal','Claim','Other'].filter(function(k){return g[k]}).map(function(k){return '<h3>'+(k==='Medical'?'🩺 Medical papers':k==='Court & legal'?'⚖️ Court & legal papers':k==='Claim'?'🚗 Claim papers':'📄 Other')+' ('+g[k].length+')</h3>'+g[k].slice(0,30).map(function(x){return '<div class="item"><b>'+esc(x.category)+'</b> · '+esc(nice(x.date))+'<br><span class="muted">'+esc(x.name)+'</span></div>'}).join('')}).join('');
+}
+function renderMap(d){try{renderExtras(d)}catch(e){console.error(e)}var steps=d.steps||[],done=steps.filter(function(s){return s.done==='Yes'}).length,pct=steps.length?Math.round(done*100/steps.length):0;
   $('#ring').style.setProperty('--p',pct);$('#ringPct').textContent=pct+'%';$('#mapHello').textContent='Hi '+String(state.p.name||'').split(' ')[0]+' 👋';
   $('#mapSub').textContent=steps.length?(done+' of '+steps.length+' steps done'+(pct===100?' — everything is handled!':'. Keep going!')):'Your case manager will add your steps here.';
   var b=[];if(done>=1)b.push('🌱 First step');if(done>=3)b.push('🔥 On a roll');if(pct>=50)b.push('🏅 Halfway');if(pct===100)b.push('🏆 All done');var slips=(d.slips||[]).length;if(slips)b.push('📄 '+slips+' slip'+(slips>1?'s':'')+' on file');$('#badges').innerHTML=b.map(function(x){return '<span>'+x+'</span>'}).join('');
@@ -405,14 +475,16 @@ function render(d){if(!d)return;DASH=d;var t=d.today;try{renderMap(d)}catch(e){c
   $('#apList').innerHTML=d.appts.slice().reverse().map(function(a){return '<div class="item"><b>'+esc(nice(a.date))+' '+esc(a.time||'')+'</b> · '+esc(a.provider)+'<br>'+esc(a.purpose||'')+' <span class="muted">('+esc(a.status)+')</span>'+(a.status==='Scheduled'&&a.date<=t?' <button class="btn line" style="min-height:36px;padding:4px 12px;font-size:14px" data-went="'+esc(a.id)+'">I went</button> <button class="btn line" style="min-height:36px;padding:4px 12px;font-size:14px" data-miss="'+esc(a.id)+'">Missed</button>':'')+'</div>'}).join('');
   $$('[data-went],[data-miss]').forEach(function(b){b.onclick=function(){call('cmUpdate',{token:TOKEN,kind:'appt',id:b.dataset.went||b.dataset.miss,changes:{status:b.dataset.went?'Attended':'Missed'}}).then(function(r){render(r.dash)}).catch(function(e){note(esc(e.message),false)})}});
   $('#provList').innerHTML=d.providers.map(function(p){return '<option value="'+esc(p.name)+'">'}).join('');
-  $('#dvList').innerHTML=d.providers.map(function(p){return '<div class="item"><b>'+esc(p.name)+'</b> '+esc(p.specialty||'')+'<br>'+esc(p.phone||'')+' '+esc(p.address||'')+'</div>'}).join('');
-  $('#mdList').innerHTML=d.meds.map(function(m){return '<div class="item"><b>'+esc(m.name)+'</b> '+esc(m.dose||'')+' — '+esc(m.times||'')+(m.prescriber?' · '+esc(m.prescriber):'')+'</div>'}).join('');
+  $('#dvList').innerHTML=renderWho(d.providers.map(function(p){return{name:p.name,role:p.specialty,phone:p.phone,email:'',sub:[p.address,p.notes].filter(Boolean).join(' · '),off:p.status==='Inactive'}}))||'<p class="muted">No doctors saved yet.</p>';
+  $('#mdList').innerHTML=d.meds.filter(function(m){return m.active!=='No'}).map(function(m){var chk=m.active==='Check';return '<div class="med'+(chk?' check':'')+'"><div class="pill">💊</div><div><b>'+esc(m.name)+'</b> '+esc(m.dose||'')+'<br>'+esc(m.times||'')+'<br><span class="muted">'+esc([m.prescriber,m.start?'since '+nice(m.start):'',m.notes].filter(Boolean).join(' · '))+'</span>'+(chk?'<br><span class="tag">Still taking this? Tell us.</span>':'')+'</div></div>'}).join('')||'<p class="muted">No medicines saved yet.</p>';
   $('#slList').innerHTML=d.slips.slice().reverse().map(function(s){return '<div class="item"><b>'+esc(s.kind)+'</b><br>'+esc(nice(s.from))+' to '+esc(nice(s.to))+(s.doctor?' · '+esc(s.doctor):'')+'</div>'}).join('');
   $('#cfDone').innerHTML=d.forms.length?'<h3>Sent before</h3>'+d.forms.slice().reverse().map(function(f){return '<div class="item"><b>'+esc(f.formType)+'</b> · '+esc(f.month)+' · '+esc(f.total)+'<br><span class="muted">'+esc(f.sent||'')+'</span></div>'}).join(''):''}
 function v(id){return $(id).value.trim()}
 function add(kind,item,clear,btn){btn.disabled=true;call('cmAdd',{token:TOKEN,kind:kind,item:item}).then(function(r){btn.disabled=false;clear.forEach(function(i){$(i).value=''});render(r.dash);note('Saved ✓',true)}).catch(function(e){btn.disabled=false;note(esc(e.message),false)})}
 $('#apAdd').onclick=function(){if(!v('#apDate'))return note('Pick the date.',false);add('appt',{date:v('#apDate'),time:v('#apTime'),provider:v('#apProv'),address:v('#apAddr'),purpose:v('#apWhy')},['#apDate','#apTime','#apProv','#apAddr','#apWhy'],this)};
 $('#dvAdd').onclick=function(){if(!v('#dvName'))return note('Type the doctor name.',false);add('provider',{name:v('#dvName'),specialty:v('#dvSpec'),phone:v('#dvPhone'),address:v('#dvAddr')},['#dvName','#dvSpec','#dvPhone','#dvAddr'],this)};
+$('#ctAdd').onclick=function(){if(!v('#ctName'))return note('Type a name.',false);add('contact',{role:$('#ctRole').value,name:v('#ctName'),org:v('#ctOrg'),phone:v('#ctPhone'),email:v('#ctEmail')},['#ctName','#ctOrg','#ctPhone','#ctEmail'],this)};
+$('#blAdd').onclick=function(){if(!v('#blProv'))return note('Who sent the bill?',false);add('bill',{provider:v('#blProv'),service:v('#blSvc'),from:v('#blFrom'),to:v('#blTo'),amount:v('#blAmt'),orderOnFile:v('#blOrder'),sentOn:v('#blSent'),sentHow:$('#blHow').value,status:$('#blStatus').value},['#blProv','#blSvc','#blFrom','#blTo','#blAmt','#blOrder','#blSent'],this)};
 $('#mdAdd').onclick=function(){if(!v('#mdName'))return note('Type the medicine name.',false);add('med',{name:v('#mdName'),dose:v('#mdDose'),times:v('#mdTimes'),prescriber:v('#mdBy')},['#mdName','#mdDose','#mdTimes','#mdBy'],this)};
 
 /* ---------- slips: photo + date reading on the phone ---------- */
@@ -471,7 +543,8 @@ function renderGuide(){$('#guide').innerHTML='<h2>Your benefits guide</h2><p cla
  G('Home Help (Medicaid) vs. help at home from PIP','<li><b>PIP replacement services</b> = up to $20/day for chores, paid by your car insurance because of the accident. No income test.</li><li><b>Medicaid Home Help</b> = a Michigan Medicaid program that pays a caregiver for personal care (and some chores tied to it) when you need hands-on help. You must have full Medicaid, a doctor (MD, DO, PA, NP, OT or PT enrolled in Medicaid) must fill out the <b>DHS-54A Medical Needs form</b>, and a worker does an in-home assessment. You must need hands-on help (level 3 or higher) with at least one daily activity like bathing, dressing, eating, toileting or moving.</li><li>They cannot pay twice for the same help. If PIP covers it, PIP pays. Home Help can matter after PIP benefits end or for needs not caused by the accident.</li><li><b>MI Choice Waiver</b> is a bigger Medicaid program for people who need nursing-home level care but want to stay home.</li>')+
  G('Medicaid money rules: 5-year look-back, assets, spend-down','<li><b>Look-back</b>: for long-term care (nursing home, MI Choice waiver, and Home Help/home health in a penalty period), Medicaid looks at money and property given away or sold for too little in the last <b>60 months (5 years)</b>. Giving things away can cause a penalty period where Medicaid will not pay for that care. Talk to us before moving money or property.</li><li><b>Assets</b>: for long-term care in 2026 the limit for one person is about <b>$9,950</b> in countable assets (your home and one car are usually not counted).</li><li><b>Deductible ("spend-down")</b>: if your income is over the Medicaid limit, you may still qualify by using medical bills to cover the amount over the limit each month. Once your bills reach that amount, Medicaid pays for the rest of that month. Keep every medical bill and receipt.</li><li>An accident settlement can affect Medicaid. Tell your lawyer you are on Medicaid before any settlement.</li>')+
  G('Working with your lawyer','<li>In Michigan a contingency fee cannot be more than one-third of what is recovered (court rule MCR 8.121). Ask for your fee agreement in writing.</li><li>Ask your lawyer how often they will update you and who to call. Write your questions down and ask for answers in writing.</li><li>Your PIP benefits (medical bills, work loss, $20/day) are paid by your own insurance whether or not you sue the other driver. Ask your lawyer if they take a fee from PIP payments that were never disputed.</li><li>We send your lawyer an organized file: appointments, doctors, slips, forms and what was paid — so nothing gets lost.</li>')+
- G('What to keep','<li>Insurance card, claim number, adjuster name and email</li><li>Police / crash report number</li><li>Every doctor slip and order</li><li>Pay stubs from before the accident, and your tax return</li><li>Every bill, letter and denial</li><li>Your monthly forms (we keep copies too)</li>')+
+ G('Getting providers and helpers paid','<li>Every provider (therapist, massage, case manager, family helper) needs a doctor\'s order covering the dates, and the claim number on every bill.</li><li>Send bills promptly — the insurer must pay within 30 days of reasonable proof or owe 12% interest (MCL 500.3142). Keep fax confirmations, emails or certified-mail receipts.</li><li>Providers can bring their own claim against the insurer for unpaid bills (MCL 500.3112). While your case is in a lawsuit, providers should also send bills to your attorney so they are included.</li><li>Bills older than one year from the service date can be lost (MCL 500.3145) — never wait.</li><li>Use the Bills tab to track sent dates, the 30-day mark and follow-ups.</li>')+
+G('What to keep','<li>Insurance card, claim number, adjuster name and email</li><li>Police / crash report number</li><li>Every doctor slip and order</li><li>Pay stubs from before the accident, and your tax return</li><li>Every bill, letter and denial</li><li>Your monthly forms (we keep copies too)</li>')+
  '<p class="muted">Sources: MCL 500.3107, 500.3107c, 500.3142, 500.3145, 500.3148; DIFS Bulletin 2026-20-INS; Michigan Medicaid manuals ASM 105/115/120 (Home Help), BEM 106 (MI Choice), BEM 405 (divestment), BEM 545 (deductible); MCR 8.121.</p>'}
 function G(t,b){return '<details><summary>'+t+'</summary><ul>'+b+'</ul></details>'}
 
