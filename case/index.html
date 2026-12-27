@@ -83,6 +83,7 @@ details li{margin:6px 0;font-size:16px}
 .tl{position:relative;margin:8px 0 0 10px;padding-left:22px;border-left:3px solid #e3ddd0}
 .ev{position:relative;margin:0 0 16px}.ev:before{content:'';position:absolute;left:-31px;top:4px;width:15px;height:15px;border-radius:50%;background:#9aa3b8;border:3px solid #fff;box-shadow:0 0 0 2px #e3ddd0}
 .ev.settled:before{background:var(--ok)}.ev.denied:before{background:var(--bad)}.ev.deadline:before{background:var(--gold);animation:pulse 1.6s infinite}.ev.future{opacity:.85}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(201,169,97,.25)}}
 .ev .d{font-size:13px;color:var(--muted);font-weight:700}.ev .t{font-weight:700;color:var(--navy)}.ev .x{font-size:15px}
 .step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;background:#fff;transition:background .3s}
@@ -105,6 +106,7 @@ footer{max-width:760px;margin:auto;padding:10px 16px 40px;color:var(--muted);fon
 <main>
 <div id="note" class="note"></div>
 
+<section id="loading" class="card" style="text-align:center;padding:40px 18px"><div class="ring" style="--p:30;margin:0 auto 14px;animation:spin 1.2s linear infinite"><b>…</b></div><h2>Opening your case…</h2><p class="muted">This can take a few seconds the first time.</p></section>
 <!-- No / bad link -->
 <section id="noLink" class="card hidden">
   <h1>This page opens from your invite link</h1>
@@ -209,7 +211,7 @@ footer{max-width:760px;margin:auto;padding:10px 16px 40px;color:var(--muted);fon
 
 <!-- DASHBOARD -->
 <section id="dash" class="hidden">
-  <div class="card"><h1 id="hello">Your case</h1><p class="muted">Care file <b id="caseId"></b> · You will get an update email every morning.</p></div>
+  <div class="card hidden"><h1 id="hello">Your case</h1></div><p class="muted" style="margin:0 0 10px">Care file <b id="caseId"></b> · update email every morning</p>
   <div class="tabs">
     <button data-t="map" class="on">⭐ My case</button><button data-t="today">Today</button><button data-t="appts">Appointments</button><button data-t="docs">Doctors</button><button data-t="meds">Medicines</button><button data-t="slips">Work slips</button><button data-t="forms">Monthly forms</button><button data-t="upload">Send papers</button><button data-t="guide">Your benefits guide</button><button data-t="info">My info</button>
   </div>
@@ -322,7 +324,7 @@ function fill(){
   $$('.choice[data-c]').forEach(paintChoice);attToggle();
 }
 function attToggle(){var y=state.f.hasAttorney==='Yes';$('#attBox').classList.toggle('hidden',!y);$('#agAttRow').classList.toggle('hidden',!y)}
-function show(id){['noLink','s1','s2','s3','dash'].forEach(function(x){$('#'+x).classList.toggle('hidden',x!==id)});window.scrollTo(0,0)}
+function show(id){['loading','noLink','s1','s2','s3','dash'].forEach(function(x){$('#'+x).classList.toggle('hidden',x!==id)});window.scrollTo(0,0)}
 
 /* ---------- open ---------- */
 function start(){
