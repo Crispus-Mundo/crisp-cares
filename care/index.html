@@ -96,6 +96,16 @@ legend{font-weight:700;color:var(--navy);padding:0 6px}
 .note{border-radius:12px;padding:14px 16px;margin:0 0 16px;display:none}
 .note.ok{display:block;background:#e9f6ef;border:1px solid #b9e0c9;color:#164f33}
 .note.bad{display:block;background:#fbecec;border:1px solid #f0c2c2;color:#6b1f1f}
+.acc{background:#f3f6fb;border-color:#c9d3e6}
+.acc legend{display:flex;align-items:center;gap:8px}.acc .tag{background:var(--navy);color:#fff;font-size:11px;border-radius:999px;padding:2px 8px;text-transform:uppercase;letter-spacing:.05em}
+.acc h4{margin:14px 0 6px;font-size:15px;color:var(--navy)}
+.sigbox{border:1px solid var(--navy);border-radius:12px;padding:12px 14px;background:#fff}
+.sigbox label.consent{font-weight:400}
+details.g{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}
+details.g summary{font-weight:700;cursor:pointer;color:var(--navy)}
+details.g ul{margin:8px 0 2px;padding-left:20px}details.g li{margin:4px 0}
+.formrows{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.formrows td{padding:3px}.formrows input{padding:8px}
+.legend{font-size:13px;color:var(--muted);line-height:1.5}
 .journey{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .journey span{font-size:13px;border-radius:999px;padding:4px 10px;background:#eef0f5;color:var(--muted)}
 .journey span.done{background:var(--navy);color:#fff}
@@ -122,6 +132,7 @@ footer a{color:#fff}
   <div class="ctas">
     <a class="btn btn-gold" href="#portal" data-go="intake">Open my care file</a>
     <a class="btn btn-ghost" href="#advocacy">Patient advocacy</a>
+    <a class="btn btn-ghost" href="#accident">After a car accident</a>
   </div>
   <ul class="promise"><li>A real person calls within 48 hours</li><li>Private, secure care file</li><li>Serving families since 2010</li></ul>
 </div></section>
@@ -154,6 +165,61 @@ footer a{color:#fff}
   <img src="https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?w=1000&h=760&fit=crop&q=65" alt="A smiling caregiver leaning in to talk with an older woman" loading="lazy">
 </div></section>
 
+<section class="block" id="accident"><div class="wrap">
+  <h2>Hurt in a car accident? We can be your case manager.</h2>
+  <p class="sub">In Michigan, auto no-fault (PIP) insurance pays for case management, and you get to choose your own case manager. We keep your appointments, referrals and paperwork moving so you can focus on getting better.</p>
+  <ul class="ticks">
+    <li>Schedule and track every doctor, therapy and test, and follow up on referrals</li>
+    <li>Get your disability slips, household help and mileage forms done every month</li>
+    <li>Keep your adjuster, your doctors and (if you want) your attorney on the same page, in writing</li>
+    <li>Arrange rides and in-home help when your doctor orders it</li>
+  </ul>
+  <a class="btn btn-navy" href="#portal" data-go="accident">Start accident case management</a>
+  <h3 style="margin-top:26px">What to expect, step by step</h3>
+  <p class="sub" style="margin-bottom:6px">Practical lessons from real Michigan no-fault claims. This is general information, not legal advice. Your attorney, if you have one, advises you on your legal rights.</p>
+  <details class="g"><summary>1. The first weeks: start the paper trail early</summary><ul>
+    <li>Report the claim to your own auto insurer (or the household policy) and ask for the Application for Benefits. It must be filed within 1 year of the accident. File it right away.</li>
+    <li>Get the police / crash report number and your declarations page.</li>
+    <li>See a doctor quickly and tell them every symptom. Ask your primary care doctor for a referral to a <b>physiatrist</b> (physical medicine &amp; rehabilitation doctor). A physiatrist usually becomes the doctor who writes your therapy, attendant care, replacement services and disability orders.</li>
+    <li><b>Get a disability certificate (work slip) from the very first doctor who treats you.</b> A case manager can only request slips for dates after you became their client, so the earliest dates have to come from that first doctor.</li>
+    <li>Start case management early. The sooner it starts, the fewer gaps in your records.</li>
+  </ul></details>
+  <details class="g"><summary>2. Every month: the forms that get you paid</summary><ul>
+    <li><b>Household Services Statement</b>: up to $20 a day for chores you can no longer do yourself (cooking, cleaning, laundry, shopping, driving, yard work). It is paid for 3 years after the accident and needs a doctor's certificate on file.</li>
+    <li><b>Attendant Care Affidavit</b>: hours and tasks, only for the dates a doctor ordered attendant care.</li>
+    <li><b>Medical Mileage log</b>: round-trip miles to every appointment, test and pharmacy.</li>
+    <li><b>Work loss</b>: 85% of your gross wages up to the state maximum, for up to 3 years, with a continuous disability slip and wage proof.</li>
+    <li>Turn forms in every month. Some insurers want their own version of a form; we will use theirs if they ask.</li>
+    <li>Decide who submits each form (you, us or your attorney's office), keep a copy of everything, and write down the date it was sent. Two offices sending, or neither sending, is how forms get lost.</li>
+    <li>Keep your disability slip dates continuous. Overlapping dates are fine; gaps are what insurers deny.</li>
+  </ul></details>
+  <details class="g"><summary>3. Insurance medical exams (IMEs): how not to hurt your claim</summary><ul>
+    <li>The insurer may send you to a doctor it picks. Go. Missing an IME without rescheduling in writing can get benefits suspended.</li>
+    <li>Arrive early with your ID, your medication list and a list of your treating doctors. Bring someone with you if you can.</li>
+    <li>Be honest and consistent. Do not exaggerate and do not play it down. Describe a typical day and your worst days.</li>
+    <li>Write down when the exam started and ended and what was actually examined. The visit is often short.</li>
+    <li>Ask for a copy of the report. If the IME says you are "better" or that treatment should stop, keep treating with your own doctor and get a fresh certificate. Your treating doctor's opinion still counts.</li>
+  </ul></details>
+  <details class="g"><summary>4. Working with an attorney (if you have one)</summary><ul>
+    <li>You can get treatment and turn in your monthly PIP forms with or without an attorney. Many benefits are paid on forms and doctor's slips alone.</li>
+    <li>Get a copy of your signed fee agreement. Know what the fee is taken from: a lawsuit against the other driver, disputed PIP benefits, or both. In Michigan a personal-injury contingency fee is generally capped at one-third (MCR 8.121). Ask in writing whether a fee comes out of PIP benefits the insurer pays without a fight.</li>
+    <li>Ask for a monthly written update and a copy of everything filed for you: the court, the case number and the filing date.</li>
+    <li>Put requests in email with a reply-by date so there is a record. If you are told something "was filed," ask for the copy.</li>
+    <li>Insurers must pay PIP within 30 days after they receive reasonable proof of the loss, or pay 12% interest (MCL 500.3142). If they unreasonably refuse, the court can make the insurer pay the attorney fee (MCL 500.3148).</li>
+    <li>Watch the deadlines: 1 year to file the claim, the one-year-back rule on lawsuits (paused while a claim is pending until the insurer denies it in writing), and 3 years for work loss and household help.</li>
+    <li>If you sign the attorney release in your care file, your attorney can send us IME notices, denial letters and claim status, without sharing legal strategy.</li>
+  </ul></details>
+  <details class="g"><summary>5. What to gather for your care file</summary><ul>
+    <li>Auto insurance card and declarations page; claim number; adjuster name, phone and email</li>
+    <li>Police / crash report; photos if you have them</li>
+    <li>Health insurance card (Medicaid / Medicare too)</li>
+    <li>Every disability slip, script and doctor's order; your medication list</li>
+    <li>Pay stubs or W-2 / 1099 for work loss</li>
+    <li>Attorney's name, firm and contact details, and your fee agreement</li>
+    <li>Any letter from the insurer: approvals, denials, IME notices</li>
+  </ul></details>
+</div></section>
+
 <section class="block"><div class="wrap">
   <h2>What happens next</h2>
   <p class="sub">The same simple path for every family.</p>
@@ -173,6 +239,7 @@ footer a{color:#fff}
     <button data-tab="documents">Upload documents</button>
     <button data-tab="booking">Request consultation</button>
     <button data-tab="status">Check status</button>
+    <button data-tab="claimforms">Monthly claim forms</button>
   </div>
   <div id="note" class="note" role="status" aria-live="polite"></div>
 
@@ -205,6 +272,56 @@ footer a{color:#fff}
             <div class="full"><label for="a9">Bedside support: days and hours you would like someone there</label><input id="a9" name="adv_bedsideHours" placeholder="For example: weekday evenings 6–10 PM, or overnight"></div>
           </div>
         </fieldset>
+        <fieldset class="full acc" id="accSection"><legend>Auto accident &amp; case management <span class="tag">If you were in an accident</span></legend>
+          <p class="legend" style="margin:0 0 6px">Fill in what you have. Leave the rest blank and we will help you find it.</p>
+          <div class="grid">
+            <h4 class="full">The accident</h4>
+            <div><label for="ac1">Date of accident</label><input id="ac1" type="date" name="acc_accidentDate"></div>
+            <div><label for="ac2">You were the…</label><select id="ac2" name="acc_role"><option value="">Choose one</option><option>Driver</option><option>Passenger</option><option>Pedestrian</option><option>Cyclist / motorcyclist</option></select></div>
+            <div><label for="ac3">Police / crash report number</label><input id="ac3" name="acc_policeReport"></div>
+            <div><label for="ac4">Work status since the accident</label><select id="ac4" name="acc_workStatus"><option value="">Choose one</option><option>Off work (doctor's slip)</option><option>Light duty / fewer hours</option><option>Back to full duty</option><option>Was not working</option><option>Self-employed</option></select></div>
+            <div class="full"><label for="ac5">Injuries</label><textarea id="ac5" name="acc_injuries" placeholder="Neck, back, head injury, broken bones… whatever the doctors have told you"></textarea></div>
+            <div><label for="ac6">Employer at the time</label><input id="ac6" name="acc_employer"></div>
+            <h4 class="full">Insurance</h4>
+            <div><label for="ac7">Auto insurer paying PIP</label><input id="ac7" name="acc_autoInsurer" placeholder="Your policy, or the household's"></div>
+            <div><label for="ac8">Claim number</label><input id="ac8" name="acc_claimNumber"></div>
+            <div><label for="ac9">Policy number</label><input id="ac9" name="acc_policyNumber"></div>
+            <div><label for="ac10">Name on the policy</label><input id="ac10" name="acc_policyHolder"></div>
+            <div><label for="ac11">Adjuster's name</label><input id="ac11" name="acc_adjusterName"></div>
+            <div><label for="ac12">Adjuster's phone</label><input id="ac12" type="tel" name="acc_adjusterPhone"></div>
+            <div><label for="ac13">Adjuster's email</label><input id="ac13" type="email" name="acc_adjusterEmail"></div>
+            <div><label for="ac14">Other driver's insurance</label><input id="ac14" name="acc_otherDriverInsurer"></div>
+            <div class="full"><label for="ac15">Health insurance (including Medicaid / Medicare)</label><input id="ac15" name="acc_healthInsurance"></div>
+            <h4 class="full">Attorney</h4>
+            <div><label for="ac16">Do you have an attorney for this accident?</label><select id="ac16" name="acc_hasAttorney"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Thinking about it</option></select></div>
+            <div><label for="ac17">Attorney's name</label><input id="ac17" name="acc_attorneyName"></div>
+            <div><label for="ac18">Law firm</label><input id="ac18" name="acc_attorneyFirm"></div>
+            <div><label for="ac19">Attorney's phone</label><input id="ac19" type="tel" name="acc_attorneyPhone"></div>
+            <div class="full"><label for="ac20">Attorney's email</label><input id="ac20" type="email" name="acc_attorneyEmail"></div>
+            <h4 class="full">Doctors and care</h4>
+            <div><label for="ac21">Primary care doctor</label><input id="ac21" name="acc_primaryCare"></div>
+            <div><label for="ac22">Physiatrist (rehab doctor), if any</label><input id="ac22" name="acc_physiatrist"></div>
+            <div class="full"><label for="ac23">Other doctors, therapists, chiropractors</label><textarea id="ac23" name="acc_otherProviders"></textarea></div>
+            <div class="full"><label for="ac24">Upcoming appointments</label><textarea id="ac24" name="acc_upcomingAppts" placeholder="Doctor, date and time"></textarea></div>
+            <div><label for="ac25">Do you have a disability slip (work slip)?</label><select id="ac25" name="acc_disabilitySlip"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+            <div><label for="ac26">Dates it covers</label><input id="ac26" name="acc_disabilityDates" placeholder="From – to"></div>
+            <div class="full"><label for="ac27">Household tasks you cannot do now</label><input id="ac27" name="acc_homeHelpNeeded" placeholder="Cooking, laundry, cleaning, shopping, driving, yard work, child care…"></div>
+            <div><label for="ac28">Who is helping at home now?</label><input id="ac28" name="acc_whoHelps"></div>
+            <div><label for="ac29">Has a doctor ordered attendant care?</label><select id="ac29" name="acc_attendantOrdered"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+            <div><label for="ac30">Insurance medical exam (IME) scheduled?</label><select id="ac30" name="acc_imeScheduled"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Already had one</option></select></div>
+            <div><label for="ac31">IME date / doctor</label><input id="ac31" name="acc_imeDetails"></div>
+            <div><label for="ac32">Need rides to appointments?</label><select id="ac32" name="acc_transportNeeded"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Sometimes</option></select></div>
+            <div class="full"><label for="ac33">What do you need help with most right now?</label><textarea id="ac33" name="acc_goals"></textarea></div>
+            <div class="full sigbox">
+              <h4 style="margin-top:0">Sign your case management papers</h4>
+              <p class="legend">Each one is saved as a signed PDF in your private care file. You can sign now or later. You can cancel any of them in writing at any time.</p>
+              <label class="consent"><input type="checkbox" name="acc_agreeCaseMgmt"> <span><b>Case management agreement.</b> I choose Crisp Cares as my case manager to coordinate my accident-related care and paperwork, billed to my no-fault (PIP) insurer. Crisp Cares is not a law firm and does not give legal or medical advice.</span></label>
+              <label class="consent"><input type="checkbox" name="acc_agreeHipaa"> <span><b>HIPAA authorization.</b> My doctors, providers and auto insurer may share my accident-related health information with Crisp Cares (and my attorney, if I have one) to coordinate my care and claim. It lasts one year or until my claim closes. My care does not depend on signing it.</span></label>
+              <label class="consent"><input type="checkbox" name="acc_agreeAttorney"> <span><b>Attorney release</b> (only if you have an attorney). My attorney may share my claim status, IME notices and reports, denial letters and medical records with Crisp Cares. This does not include legal strategy or settlement talks.</span></label>
+              <div style="margin-top:8px"><label for="ac34">Type your full legal name to sign</label><input id="ac34" name="acc_signedName" autocomplete="name" placeholder="Full name of the injured person (or their legal representative)"></div>
+            </div>
+          </div>
+        </fieldset>
 
         <div><label for="f_hpw">Hours per week</label><input id="f_hpw" name="hoursPerWeek" inputmode="numeric"></div>
         <div><label for="f_dpw">Days per week</label><input id="f_dpw" name="daysPerWeek" inputmode="numeric"></div>
@@ -227,6 +344,8 @@ footer a{color:#fff}
           <label><input type="checkbox" name="funding" value="Long-term-care insurance">Long-term-care insurance</label>
           <label><input type="checkbox" name="funding" value="VA benefits">VA benefits</label>
           <label><input type="checkbox" name="funding" value="Waiver program">Waiver program</label>
+          <label><input type="checkbox" name="funding" value="Auto insurance (no-fault / PIP)">Auto insurance (no-fault / PIP)</label>
+          <label><input type="checkbox" name="funding" value="Workers' compensation">Workers' compensation</label>
           <label><input type="checkbox" name="funding" value="Not sure">Not sure</label>
         </div></fieldset>
         <div class="full"><label for="f_ins">Insurance / benefits details</label><textarea id="f_ins" name="insuranceDetails"></textarea></div>
@@ -241,7 +360,7 @@ footer a{color:#fff}
     <p class="intro">Nothing here holds up getting started. Upload only what you have handy. Up to 8 MB per file.</p>
     <form id="docForm" novalidate><div class="grid">
       <div><label for="d1">Care file ID *</label><input id="d1" name="caseId" required placeholder="CC-YYYYMMDD-001"></div>
-      <div><label for="d2">Document type *</label><select id="d2" name="category" required><option>Insurance &amp; benefits card</option><option>Physician order / discharge paper</option><option>Medication list</option><option>Power of attorney / guardianship</option><option>HIPAA authorization / medical release</option><option>Hospital records / care plan</option><option>Emergency contacts</option><option>Other</option></select></div>
+      <div><label for="d2">Document type *</label><select id="d2" name="category" required><option>Insurance &amp; benefits card</option><option>Physician order / discharge paper</option><option>Medication list</option><option>Power of attorney / guardianship</option><option>HIPAA authorization / medical release</option><option>Hospital records / care plan</option><option>Emergency contacts</option><option>Auto insurance card / declarations page</option><option>Claim letter / adjuster letter</option><option>Police / crash report</option><option>Disability certificate / work slip</option><option>IME notice / report</option><option>Attorney letter / fee agreement</option><option>Household services statement</option><option>Attendant care affidavit</option><option>Medical mileage log</option><option>Other</option></select></div>
       <div class="full"><label for="d3">Choose a PDF, photo, or Word file *</label><input id="d3" type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.docx,image/*" required></div>
       <div class="full"><label for="d4">Notes</label><textarea id="d4" name="notes"></textarea></div>
     </div><div class="actions"><button class="btn btn-navy" type="submit">Upload securely</button><span class="spin">Uploading…</span></div></form>
@@ -269,6 +388,25 @@ footer a{color:#fff}
     <div id="statusResult"></div>
   </div>
 
+  <div class="panel" id="p-claimforms">
+    <h3>Monthly claim forms</h3>
+    <p class="intro">Fill in the month, sign, and we save a signed copy in your care file and send it to the adjuster after we review it. Turn these in every month.</p>
+    <form id="claimForm" novalidate><div class="grid">
+      <div><label for="cf1">Care file ID *</label><input id="cf1" name="caseId" required></div>
+      <div><label for="cf2">Contact email *</label><input id="cf2" type="email" name="email" required></div>
+      <div><label for="cf3">Which form? *</label><select id="cf3" name="formType" required><option value="household">Household Services Statement ($20/day chores)</option><option value="attendant">Attendant Care Affidavit</option><option value="mileage">Medical Mileage Reimbursement</option></select></div>
+      <div><label for="cf4">Month *</label><input id="cf4" type="month" name="month" required></div>
+      <div><label for="cf5">Claim number</label><input id="cf5" name="claimNumber"></div>
+      <div class="cf-prov"><label for="cf6">Who did the work (name)</label><input id="cf6" name="providerName"></div>
+      <div class="cf-prov"><label for="cf7">Their address</label><input id="cf7" name="providerAddress"></div>
+      <div class="cf-prov"><label for="cf8">Their phone</label><input id="cf8" type="tel" name="providerPhone"></div>
+      <div class="full legend" id="cfLegend"></div>
+      <div class="full"><table class="formrows" id="cfRows"></table><button type="button" class="btn btn-line" id="cfAdd" style="margin-top:6px">Add a day</button></div>
+      <div class="full sigbox"><label class="consent"><input type="checkbox" name="sworn"> <span id="cfOath">I provided these services on the dates shown. As of today I have not been paid for them, and I provided them expecting payment. I have read this statement and swear it is true.</span></label>
+        <div style="margin-top:8px"><label for="cf9">Type your full name to sign *</label><input id="cf9" name="signedName" autocomplete="name"></div></div>
+    </div><div class="actions"><button class="btn btn-navy" type="submit">Sign and save</button><span class="spin">Saving…</span></div></form>
+  </div>
+
   <div class="help">Need a hand with the form? <a class="btn btn-line" href="tel:+12484038982">Call (248) 403-8982</a><a class="btn btn-line" href="sms:+12484038982">Text us</a><a class="btn btn-line" href="mailto:crispcareses@gmail.com">Email us</a></div>
 </div></section>
 
@@ -281,7 +419,8 @@ footer a{color:#fff}
 <script>
 (function(){
   var EXEC='https://script.google.com/macros/s/AKfycbykXF0dOEEBjc0J3ABtTV6Wss0jFITlQ8_NmdfMh2hyO8P5pgwuWGralyfg59bQ-CNXfA/exec';
-  var SERVICES=['Companionship','Meal preparation','Light housekeeping','Mobility assistance','Bathing / dressing','Medication reminders','Transportation','Memory care support','Respite care','Patient advocacy','Hospital bedside companion / sitter','Care team meetings & medical questions','Medication & treatment tracking','Hospital placement, transfer & discharge planning','Insurance, benefits & paperwork help','Other'];
+  var SERVICES=['Companionship','Meal preparation','Light housekeeping','Mobility assistance','Bathing / dressing','Medication reminders','Transportation','Memory care support','Respite care','Patient advocacy','Hospital bedside companion / sitter','Care team meetings & medical questions','Medication & treatment tracking','Hospital placement, transfer & discharge planning','Insurance, benefits & paperwork help','Auto accident case management (no-fault / PIP)','Replacement services / chore help after an accident','Attendant care after an accident','Other'];
+  var ACC_SERVICES=['Auto accident case management (no-fault / PIP)'];
   var ADV_SERVICES=['Patient advocacy','Hospital bedside companion / sitter','Care team meetings & medical questions'];
   var STAGES=['Received','Care Questionnaire','Documents In','Consultation Scheduled','Care Plan Drafted','Caregiver Matched','Care Begins'];
   function $(s,r){return (r||document).querySelector(s)}
@@ -299,9 +438,11 @@ footer a{color:#fff}
   function tab(name){$$('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===name)});$$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+name)});$('#note').className='note'}
   $$('.tabs button').forEach(function(b){b.onclick=function(){tab(b.dataset.tab)}});
   function goAdvocacy(){tab('intake');ADV_SERVICES.forEach(function(v){var c=$('#serviceChecks input[value="'+v+'"]');if(c)c.checked=true});var ls=$('select[name=livingSituation]');if(ls&&!ls.value)ls.value='Hospital / rehabilitation';setTimeout(function(){$('#advSection').scrollIntoView({behavior:'smooth',block:'start'})},250)}
-  $$('[data-go]').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.go==='advocacy')goAdvocacy();else tab('intake')})});
+  function goAccident(){tab('intake');ACC_SERVICES.forEach(function(v){var c=$('#serviceChecks input[value="'+v+'"]');if(c)c.checked=true});var fu=$('input[name=funding][value="Auto insurance (no-fault / PIP)"]');if(fu)fu.checked=true;setTimeout(function(){$('#accSection').scrollIntoView({behavior:'smooth',block:'start'})},250)}
+  $$('[data-go]').forEach(function(a){a.addEventListener('click',function(){if(a.dataset.go==='advocacy')goAdvocacy();else if(a.dataset.go==='accident')goAccident();else tab('intake')})});
   var q=new URLSearchParams(location.search);
   if(q.get('go')==='advocacy'||location.hash==='#start-advocacy')setTimeout(goAdvocacy,300);
+  if(q.get('go')==='accident'||location.hash==='#start-accident')setTimeout(goAccident,300);
   if(q.get('tab'))tab(q.get('tab'));
   if(q.get('case'))$$('input[name=caseId]').forEach(function(i){i.value=q.get('case')});
   // keep the live service list in sync with the app (falls back to the list above)
@@ -309,12 +450,26 @@ footer a{color:#fff}
   function formData(f){var o={};$$('input,select,textarea',f).forEach(function(el){if(!el.name||el.type==='file')return;if(el.type==='checkbox'){if(el.name==='consent')o.consent=el.checked;else if(el.checked)(o[el.name]=o[el.name]||[]).push(el.value);return}o[el.name]=el.value});return o}
   function busy(f,on){f.classList.toggle('busy',on);$$('button',f).forEach(function(b){b.disabled=on})}
   function need(f){var bad=$$('[required]',f).filter(function(el){return el.type==='checkbox'?!el.checked:!String(el.value).trim()});if(bad.length){bad[0].focus();note('Please complete the required fields marked with *.',false);return false}return true}
-  $('#intakeForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;var p=formData(f);if(p.website)return;var adv={};Object.keys(p).forEach(function(k){if(k.indexOf('adv_')===0){adv[k.slice(4)]=p[k];delete p[k]}});p.services=p.services||[];p.funding=p.funding||[];delete p.website;
-    busy(f,true);call('submitIntake',p,{advocacy:adv}).then(function(r){busy(f,false);f.reset();renderServices(SERVICES);$$('input[name=caseId]').forEach(function(i){i.value=r.caseId});note('<b>Your care file is open.</b> Your care file ID is <b>'+esc(r.caseId)+'</b>. We sent it to your email too. A real person from our team will call you within 48 hours. If you have documents handy, you can upload them now.',true);tab('documents');$('#note').className='note ok'}).catch(function(err){busy(f,false);note(esc(err.message),false)})};
+  $('#intakeForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;var p=formData(f);if(p.website)return;var adv={},acc={};Object.keys(p).forEach(function(k){if(k.indexOf('adv_')===0){adv[k.slice(4)]=p[k];delete p[k]}else if(k.indexOf('acc_')===0){acc[k.slice(4)]=p[k];delete p[k]}});['agreeCaseMgmt','agreeHipaa','agreeAttorney'].forEach(function(k){var el=f.querySelector('input[name=acc_'+k+']');acc[k]=!!(el&&el.checked)});if((acc.agreeCaseMgmt||acc.agreeHipaa||acc.agreeAttorney)&&!String(acc.signedName||'').trim()){note('To sign your case management papers, type your full name in the signature box.',false);$('#ac34').focus();return}p.services=p.services||[];p.funding=p.funding||[];delete p.website;
+    busy(f,true);call('submitIntake',p,{advocacy:adv,accident:acc}).then(function(r){busy(f,false);f.reset();renderServices(SERVICES);$$('input[name=caseId]').forEach(function(i){i.value=r.caseId});note('<b>Your care file is open.</b> Your care file ID is <b>'+esc(r.caseId)+'</b>.'+(r.accidentDocs&&r.accidentDocs.length>1?' Signed and saved: '+esc(r.accidentDocs.slice(1).join(', '))+'.':'')+' We sent it to your email too. A real person from our team will call you within 48 hours. If you have documents handy, you can upload them now.',true);tab('documents');$('#note').className='note ok'}).catch(function(err){busy(f,false);note(esc(err.message),false)})};
   $('#docForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;var file=f.file.files[0];if(!file)return note('Choose a file to upload.',false);if(file.size>8*1024*1024)return note('That file is larger than 8 MB. Please choose a smaller file or text us a photo.',false);
     var rd=new FileReader();rd.onload=function(){var p=formData(f);p.fileName=file.name;p.mimeType=file.type||'application/octet-stream';p.base64=String(rd.result).split(',')[1];busy(f,true);call('uploadDocument',p).then(function(r){busy(f,false);f.file.value='';f.notes.value='';note('Received: <b>'+esc(r.fileName)+'</b>. You can upload another.',true)}).catch(function(err){busy(f,false);note(esc(err.message),false)})};rd.onerror=function(){note('We could not read that file.',false)};rd.readAsDataURL(file)};
   $('#bookingForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;busy(f,true);call('requestConsultation',formData(f)).then(function(r){busy(f,false);f.reset();note(esc(r.message||'Your request was received.'),true)}).catch(function(err){busy(f,false);note(esc(err.message),false)})};
   $('#statusForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;busy(f,true);call('getStatus',formData(f)).then(function(r){busy(f,false);var st=r.stages||STAGES;$('#statusResult').innerHTML='<p style="margin:16px 0 4px"><b>'+esc(r.clientName)+'</b> · '+esc(r.caseId)+'</p><p style="margin:0">Current step: <b>'+esc(r.status)+'</b>'+(r.consultation&&r.consultation.date?' · Consultation: '+esc(r.consultation.type)+' '+esc(r.consultation.date)+' '+esc(r.consultation.time):'')+'</p><div class="journey">'+st.map(function(s,i){return '<span class="'+(i<=r.stageIndex?'done':'')+'">'+(i+1)+'. '+esc(s)+'</span>'}).join('')+'</div>'}).catch(function(err){busy(f,false);note(esc(err.message),false)})};
+
+  var HS={A:'Vacuuming',B:'Dusting',C:'Cooking',D:'Dishwashing',E:'Making beds',F:'Ironing',G:'Laundry',H:'Changing linens',I:'Snow shoveling',J:'Grass cutting',K:'Grocery shopping',L:'Taking garbage out',M:'Driving',N:'Running errands',O:'Child care',P:'Home repairs (say what)',Q:'Window washing',R:'Other (say what)'};
+  var AC={A:'Observation / supervision',B:'Mobility / walking',C:'Transfers',D:'Bathing / showering',E:'Personal grooming',F:'Clothing / dressing',G:'Toileting',H:'Attend medical appointments',I:'Feeding',J:'On-call / supervision time',K:'Home exercises / PT',L:'Cognitive exercises / therapy',M:'Wound care / bandages',N:'Daily appointment planning',O:'Monitor / remind / give medicine',P:'Other'};
+  function cfCols(t){return t==='mileage'?[['date','Date','date'],['provider','Doctor / place',''],['address','Address',''],['reason','Reason',''],['miles','Round-trip miles','']]:t==='attendant'?[['date','Date','date'],['hours','Hours',''],['codes','Letters (e.g. B, D)',''],['detail','Details','']]:[['date','Date','date'],['codes','Letters (e.g. C, G, K)',''],['detail','Details (who, what)','']]}
+  function cfRow(){var t=$('#cf3').value,tr=document.createElement('tr');tr.innerHTML=cfCols(t).map(function(c){return '<td><input data-k="'+c[0]+'" '+(c[2]?'type="'+c[2]+'"':'')+' placeholder="'+esc(c[1])+'" aria-label="'+esc(c[1])+'"></td>'}).join('');$('#cfRows').appendChild(tr)}
+  function cfSetup(){var t=$('#cf3').value,m=t==='household'?HS:t==='attendant'?AC:null;$('#cfLegend').innerHTML=m?'<b>Letters:</b> '+Object.keys(m).map(function(k){return '<b>'+k+'</b> '+esc(m[k])}).join(' · '):'Record every trip to a doctor, hospital, therapy, test or pharmacy.';$$('.cf-prov').forEach(function(d){d.style.display=t==='mileage'?'none':''});$('#cfOath').textContent=t==='mileage'?'These trips were for accident-related medical care, and the miles are correct to the best of my knowledge.':(t==='attendant'?'I spent the hours shown on these dates doing the services listed. As of today I have not been paid for them, and I provided them expecting payment. I have read this statement and swear it is true.':'I provided these household services on the dates shown. As of today I have not been paid for them, and I provided them expecting payment. I have read this statement and swear it is true.');$('#cfRows').innerHTML='<tr>'+cfCols(t).map(function(c){return '<td><b style="font-size:12px">'+esc(c[1])+'</b></td>'}).join('')+'</tr>';for(var i=0;i<5;i++)cfRow()}
+  $('#cf3').onchange=cfSetup;$('#cfAdd').onclick=cfRow;cfSetup();
+  $('#claimForm').onsubmit=function(e){e.preventDefault();var f=e.target;if(!need(f))return;if(!f.sworn.checked||!f.signedName.value.trim())return note('Check the box and type your full name to sign.',false);
+    var rows=$$('#cfRows tr').slice(1).map(function(tr){var o={};$$('input',tr).forEach(function(i){o[i.dataset.k]=i.value});return o}).filter(function(o){return Object.keys(o).some(function(k){return String(o[k]).trim()})});
+    if(!rows.length)return note('Add at least one day or visit.',false);
+    var mv=f.month.value,mm=mv?new Date(mv+'-15').toLocaleDateString('en-US',{month:'long',year:'numeric'}):'';
+    var p={caseId:f.caseId.value,email:f.email.value,formType:f.formType.value,month:mm,claimNumber:f.claimNumber.value,signedName:f.signedName.value,sworn:true,rows:rows};
+    if(p.formType!=='mileage'){p.providerName=f.providerName.value;p.providerAddress=f.providerAddress.value;p.providerPhone=f.providerPhone.value}
+    busy(f,true);call('saveClaimForm',p).then(function(r){busy(f,false);f.sworn.checked=false;f.signedName.value='';cfSetup();note('Signed and saved: <b>'+esc(r.fileName)+'</b> ('+esc(r.total)+'). We will review it and send it to the adjuster.',true)}).catch(function(err){busy(f,false);note(esc(err.message),false)})};
 })();
 </script>
 </body>
