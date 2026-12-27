@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Crisp Cares — Your Case Portal</title>
+<link rel="icon" href="../assets/brand/crisp-cares-logo-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2951;--navy2:#24366a;--gold:#C9A961;--cream:#FAF7F0;--ink:#1d2430;--muted:#5b6575;--line:#e3ddd0;--ok:#1f7a4d;--bad:#a33030;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,Arial,sans-serif;font-size:18px;line-height:1.5;color:var(--ink);background:var(--cream)}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.bar{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.bar img{width:40px;height:40px;border-radius:50%;background:#fff}
+.mark{flex:1;font-family:Cinzel,Georgia,serif;font-size:18px;letter-spacing:.04em}
+.mark small{display:block;font-family:Figtree;font-size:11px;letter-spacing:.06em;opacity:.8;text-transform:uppercase}
+#saved{font-size:13px;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;white-space:nowrap}
+main{max-width:760px;margin:auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 2px 8px rgba(27,41,81,.05)}
+h1{font-family:Cinzel,Georgia,serif;color:var(--navy);font-size:26px;margin:4px 0 8px}
+h2{color:var(--navy);font-size:21px;margin:0 0 8px}
+h3{color:var(--navy);font-size:18px;margin:16px 0 6px}
+p{margin:0 0 10px}.muted{color:var(--muted);font-size:15px}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:2px solid #cfc8b8;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy)}
+textarea{min-height:80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:14px 20px;border-radius:999px;cursor:pointer;text-decoration:none;min-height:54px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.line{background:#fff;color:var(--navy)}
+.btn.wide{width:100%;margin-top:12px}
+.btn[disabled]{opacity:.55}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.row2{grid-template-columns:1fr}}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.choice button{flex:1 1 auto;min-width:110px;border:2px solid #cfc8b8;background:#fff;border-radius:12px;padding:12px;font:inherit;font-size:17px;cursor:pointer}
+.choice button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.steps{display:flex;gap:6px;margin:4px 0 14px}
+.steps span{flex:1;height:8px;border-radius:9px;background:#e6e0d2}
+.steps span.on{background:var(--gold)}
+.note{display:none;padding:12px 14px;border-radius:12px;margin:10px 0;font-size:16px}
+.note.ok{display:block;background:#e6f4ec;color:var(--ok)}
+.note.bad{display:block;background:#fbeaea;color:var(--bad)}
+.alert{padding:12px 14px;border-radius:12px;margin:8px 0;font-size:16px;background:#fff6e0;color:var(--warn);border-left:5px solid var(--gold)}
+.alert.high{background:#fbeaea;color:var(--bad);border-left-color:var(--bad)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;position:sticky;top:60px;background:var(--cream);z-index:10}
+.tabs button{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--navy)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.on{display:block}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fffdf8;font-size:16px}
+.item b{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid #cfc8b8;background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:15px;cursor:pointer}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:#fffdf8;margin:8px 0;padding:0 14px}
+details summary{cursor:pointer;font-weight:700;color:var(--navy);padding:14px 0;font-size:17px}
+details[open]{padding-bottom:12px}
+details li{margin:6px 0;font-size:16px}
+.sig{border:2px dashed var(--gold);border-radius:14px;padding:14px;background:#fffbf1}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:16px}
+.check input{width:26px;height:26px;flex:0 0 26px;margin-top:2px}
+.scan{border:2px dashed var(--navy);border-radius:14px;padding:14px;text-align:center;background:#f4f6fb}
+.hidden{display:none!important}
+/* case map */
+.hero{background:linear-gradient(135deg,#1B2951 0%,#2c4386 60%,#C9A961 140%);color:#fff;border-radius:20px;padding:18px;margin:0 0 16px;display:flex;gap:16px;align-items:center;box-shadow:0 8px 24px rgba(27,41,81,.25)}
+.hero h1{color:#fff;margin:0 0 4px;font-size:24px}.hero p{margin:0;opacity:.9;font-size:15px}
+.ring{--p:0;width:92px;height:92px;flex:0 0 92px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:grid;place-items:center;transition:--p .6s}
+.ring b{width:72px;height:72px;border-radius:50%;background:#1f3166;display:grid;place-items:center;font-size:22px;color:#fff}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.badges span{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:13px}
+.next{border:2px solid var(--gold);background:#fffaf0;border-radius:16px;padding:14px;margin:0 0 16px}
+.next small{display:block;color:var(--warn);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.matter{border-radius:16px;border:1px solid var(--line);background:#fff;padding:14px;margin:10px 0;border-left:6px solid #9aa3b8;cursor:pointer;transition:transform .15s}
+.matter:active{transform:scale(.99)}
+.matter.Settled{border-left-color:var(--ok)}.matter.Active{border-left-color:var(--gold)}.matter.Open{border-left-color:#3d6fd1}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px;vertical-align:middle}
+.chip.Settled{background:#e3f3ea;color:var(--ok)}.chip.Active{background:#fff1d6;color:var(--warn)}.chip.Open{background:#e6eefc;color:#2a55a8}
+.matter .amt{float:right;font-weight:700;color:var(--navy)}
+.matter .more{display:none;margin-top:8px;font-size:15px}.matter.open .more{display:block}
+.tl{position:relative;margin:8px 0 0 10px;padding-left:22px;border-left:3px solid #e3ddd0}
+.ev{position:relative;margin:0 0 16px}.ev:before{content:'';position:absolute;left:-31px;top:4px;width:15px;height:15px;border-radius:50%;background:#9aa3b8;border:3px solid #fff;box-shadow:0 0 0 2px #e3ddd0}
+.ev.settled:before{background:var(--ok)}.ev.denied:before{background:var(--bad)}.ev.deadline:before{background:var(--gold);animation:pulse 1.6s infinite}.ev.future{opacity:.85}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(201,169,97,.25)}}
+.ev .d{font-size:13px;color:var(--muted);font-weight:700}.ev .t{font-weight:700;color:var(--navy)}.ev .x{font-size:15px}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;background:#fff;transition:background .3s}
+.step.done{background:#f1f8f3}.step.done .st{text-decoration:line-through;color:var(--muted)}
+.tick{flex:0 0 34px;height:34px;border-radius:50%;border:3px solid var(--navy);background:#fff;cursor:pointer;font-size:18px;color:#fff;display:grid;place-items:center}
+.step.done .tick{background:var(--ok);border-color:var(--ok)}
+.st{font-weight:700;color:var(--navy)}.sd{font-size:15px;color:var(--muted)}
+.act{display:inline-block;margin-top:6px;border:0;background:var(--navy);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.due{font-size:13px;color:var(--warn);font-weight:700}
+.confetti{position:fixed;pointer-events:none;width:9px;height:9px;border-radius:2px;z-index:99;animation:fall 1s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.need{border:2px dashed var(--gold);border-radius:14px;padding:12px;margin:8px 0;background:#fffbf1;font-size:16px}
+footer{max-width:760px;margin:auto;padding:10px 16px 40px;color:var(--muted);font-size:13px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header><div class="bar"><img src="../assets/brand/crisp-cares-logo-96.png" alt=""><div class="mark">Crisp Cares<small>Case Management · Private</small></div><span id="saved">…</span></div></header>
+<main>
+<div id="note" class="note"></div>
+
+<!-- No / bad link -->
+<section id="noLink" class="card hidden">
+  <h1>This page opens from your invite link</h1>
+  <p>Please open the link Crisp Cares texted you. If it does not work, call or text <a href="tel:+12484038982">(248) 403-8982</a> and we will send a new one.</p>
+</section>
+
+<!-- STEP 1: who you are -->
+<section id="s1" class="card hidden">
+  <div class="steps"><span class="on"></span><span></span><span></span></div>
+  <h1>Welcome</h1>
+  <p>Everything you type here <b>saves by itself</b>. You can close this page and come back with the same link — your answers will still be here.</p>
+  <p class="muted">Tip: tap the microphone on your keyboard to talk instead of typing.</p>
+  <div class="scan">
+    <p><b>Fast way:</b> take a picture of the <b>back</b> of your driver's license or state ID (the side with the big barcode). We fill in your name for you.</p>
+    <label class="btn gold"><input id="idPhoto" type="file" accept="image/*" capture="environment" class="hidden">📷 Scan my ID</label>
+    <p class="muted" style="margin-top:8px">The picture is read on your phone and is <b>not</b> uploaded or saved.</p>
+  </div>
+  <label class="f" for="name">Your full name</label><input id="name" autocomplete="name" data-p="name">
+  <label class="f" for="phone">Your phone number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" data-p="phone">
+  <label class="f" for="email">Your email</label><input id="email" type="email" autocomplete="email" inputmode="email" data-p="email">
+  <div class="row2">
+    <div><label class="f" for="dob">Date of birth</label><input id="dob" type="date" data-p="dob"></div>
+    <div><label class="f" for="address">Street address</label><input id="address" autocomplete="street-address" data-p="address"></div>
+  </div>
+  <div class="row2">
+    <div><label class="f" for="city">City</label><input id="city" data-f="city"></div>
+    <div><label class="f" for="zip">ZIP</label><input id="zip" inputmode="numeric" data-f="zip"></div>
+  </div>
+  <button class="btn wide" id="to2">Next</button>
+  <button class="btn line wide" data-callme>📞 Please just call me</button>
+</section>
+
+<!-- STEP 2: the accident -->
+<section id="s2" class="card hidden">
+  <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+  <h1>About the accident</h1>
+  <p>Answer what you know. Skip what you don't — we will help you find it.</p>
+  <label class="f" for="accidentDate">Date of the accident</label><input id="accidentDate" type="date" data-f="accidentDate">
+  <label class="f">You were the…</label><div class="choice" data-c="role"><button>Driver</button><button>Passenger</button><button>Walking / bike</button></div>
+  <label class="f" for="injuries">Where are you hurt?</label><textarea id="injuries" data-f="injuries" placeholder="Example: neck, back, left knee, headaches"></textarea>
+  <label class="f">Can you work right now?</label><div class="choice" data-c="workStatus"><button>No, doctor said off work</button><button>Light duty only</button><button>Yes, working</button><button>I was not working</button></div>
+  <label class="f" for="employer">Where do you work?</label><input id="employer" data-f="employer">
+  <h3>Your car insurance</h3>
+  <p class="muted">This is the insurance on <b>your</b> car or a car in your home. If you have no car, it may be a relative's in your home.</p>
+  <label class="f" for="autoInsurer">Insurance company</label><input id="autoInsurer" data-f="autoInsurer" placeholder="Example: Progressive">
+  <div class="row2">
+    <div><label class="f" for="claimNumber">Claim number</label><input id="claimNumber" data-f="claimNumber"></div>
+    <div><label class="f" for="policyNumber">Policy number</label><input id="policyNumber" data-f="policyNumber"></div>
+  </div>
+  <label class="f" for="adjusterName">Adjuster name (the person handling your claim)</label><input id="adjusterName" data-f="adjusterName">
+  <div class="row2">
+    <div><label class="f" for="adjusterPhone">Adjuster phone</label><input id="adjusterPhone" type="tel" data-f="adjusterPhone"></div>
+    <div><label class="f" for="adjusterEmail">Adjuster email</label><input id="adjusterEmail" type="email" data-f="adjusterEmail"></div>
+  </div>
+  <p class="muted">After you sign, you can send a picture of your <b>declarations page</b> (the coverage page of your auto policy) and your health insurance <b>benefits summary</b> — we use them for billing and to coordinate who pays.</p>
+  <label class="f" for="healthInsurance">Health insurance (Medicaid, Medicare, work plan, none)</label><input id="healthInsurance" data-f="healthInsurance">
+  <h3>Lawyer</h3>
+  <label class="f">Do you have a lawyer for this accident?</label><div class="choice" data-c="hasAttorney"><button>Yes</button><button>No</button></div>
+  <div id="attBox" class="hidden">
+    <div class="row2">
+      <div><label class="f" for="attorneyName">Lawyer name</label><input id="attorneyName" data-f="attorneyName"></div>
+      <div><label class="f" for="attorneyFirm">Law firm</label><input id="attorneyFirm" data-f="attorneyFirm"></div>
+    </div>
+    <div class="row2">
+      <div><label class="f" for="attorneyPhone">Lawyer phone</label><input id="attorneyPhone" type="tel" data-f="attorneyPhone"></div>
+      <div><label class="f" for="attorneyEmail">Lawyer email</label><input id="attorneyEmail" type="email" data-f="attorneyEmail"></div>
+    </div>
+  </div>
+  <h3>Doctors</h3>
+  <label class="f" for="primaryCare">Your main doctor</label><input id="primaryCare" data-f="primaryCare">
+  <label class="f" for="physiatrist">Rehab / injury doctor (if you have one)</label><input id="physiatrist" data-f="physiatrist">
+  <label class="f">Do you need help at home (cleaning, cooking, laundry, rides)?</label><div class="choice" data-c="needHome"><button>Yes</button><button>No</button></div>
+  <label class="f" for="goals">Anything else we should know?</label><textarea id="goals" data-f="goals"></textarea>
+  <button class="btn wide" id="to3">Next</button>
+  <button class="btn line wide" id="back1">Back</button>
+</section>
+
+<!-- STEP 3: agreement (gate) -->
+<section id="s3" class="card hidden">
+  <div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+  <h1>Your agreement</h1>
+  <p>Before we can see your records, talk to your insurance company, or open your full benefits guide and tracker, you need to agree to case management and sign a privacy release. Here is what it says, in plain words:</p>
+  <details open><summary>Case management agreement</summary><ul>
+    <li>Crisp Cares coordinates your care: keeps your appointments, doctors, medicines and work slips organized, fills out your monthly insurance forms with you, and keeps your claim file up to date.</li>
+    <li>We are <b>not</b> your lawyer and do not give legal advice. We are <b>not</b> a nursing service. If you have a lawyer, we work alongside them.</li>
+    <li>Our case management is billed to your auto insurance (no-fault / PIP), not to you, when the insurance covers it.</li>
+    <li>You can stop at any time by telling us in writing.</li></ul></details>
+  <details><summary>Privacy release (HIPAA authorization)</summary><ul>
+    <li>You allow your doctors, hospitals and pharmacies to share records about your accident injuries with Crisp Cares, and Crisp Cares to share them with your auto insurance company and your lawyer, only for your claim and care.</li>
+    <li>It lasts one year or until your claim closes, whichever comes first. You can cancel it in writing at any time (it does not undo what was already shared).</li>
+    <li>Your care does not depend on signing it. Once shared, records may be re-shared by the person who gets them and may no longer be protected by HIPAA.</li></ul></details>
+  <div class="sig">
+    <label class="check"><input type="checkbox" id="agCm"> I agree to case management services with Crisp Cares.</label>
+    <label class="check"><input type="checkbox" id="agHipaa"> I sign the privacy release (HIPAA authorization) described above.</label>
+    <label class="check" id="agAttRow"><input type="checkbox" id="agAtt"> Crisp Cares may share updates with my lawyer and receive information from them about my care and claim paperwork.</label>
+    <label class="f" for="sigName">Type your full name to sign</label><input id="sigName" autocomplete="name">
+    <p class="muted">Typing your name is your electronic signature (Michigan Uniform Electronic Transactions Act, MCL 450.831 and following). You will get a copy by email.</p>
+  </div>
+  <button class="btn gold wide" id="signBtn">Sign and open my case portal</button>
+  <button class="btn line wide" id="back2">Back</button>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dash" class="hidden">
+  <div class="card"><h1 id="hello">Your case</h1><p class="muted">Care file <b id="caseId"></b> · You will get an update email every morning.</p></div>
+  <div class="tabs">
+    <button data-t="map" class="on">⭐ My case</button><button data-t="today">Today</button><button data-t="appts">Appointments</button><button data-t="docs">Doctors</button><button data-t="meds">Medicines</button><button data-t="slips">Work slips</button><button data-t="forms">Monthly forms</button><button data-t="upload">Send papers</button><button data-t="guide">Your benefits guide</button><button data-t="info">My info</button>
+  </div>
+
+  <div class="panel on" id="p-map">
+    <div class="hero"><div class="ring" id="ring"><b id="ringPct">0%</b></div><div><h1 id="mapHello">Your case</h1><p id="mapSub">Every step you finish moves your case forward.</p><div class="badges" id="badges"></div></div></div>
+    <div id="nextUp"></div>
+    <div class="card"><h2>Your claims</h2><p class="muted">Tap a claim to see where it stands.</p><div id="matters"></div></div>
+    <div class="card"><h2>Your steps</h2><div id="steps"></div></div>
+    <div class="card"><h2>Timeline</h2><div class="tl" id="timeline"></div></div>
+  </div>
+  <div class="panel" id="p-today"><div class="card"><h2>Today</h2><div id="alerts"></div><h3>Coming up</h3><div id="nextList"></div><h3>Medicines</h3><div id="todayMeds"></div><button class="btn line wide" data-callme>📞 Call me</button></div></div>
+
+  <div class="panel" id="p-appts"><div class="card"><h2>Appointments</h2><p class="muted">Add every doctor, therapy, test and pharmacy visit. We use them for your mileage form and reminders.</p>
+    <div class="row2"><div><label class="f">Date</label><input type="date" id="apDate"></div><div><label class="f">Time</label><input type="time" id="apTime"></div></div>
+    <label class="f">Doctor or place</label><input id="apProv" list="provList"><datalist id="provList"></datalist>
+    <label class="f">Address</label><input id="apAddr">
+    <label class="f">What for?</label><input id="apWhy" placeholder="Example: physical therapy">
+    <button class="btn wide" id="apAdd">Add appointment</button><div id="apList"></div></div></div>
+
+  <div class="panel" id="p-docs"><div class="card"><h2>Your doctors</h2>
+    <label class="f">Name</label><input id="dvName"><label class="f">Type of doctor</label><input id="dvSpec" placeholder="Example: chiropractor, neurologist, physical therapy">
+    <div class="row2"><div><label class="f">Phone</label><input id="dvPhone" type="tel"></div><div><label class="f">Address</label><input id="dvAddr"></div></div>
+    <button class="btn wide" id="dvAdd">Add doctor</button><div id="dvList"></div></div></div>
+
+  <div class="panel" id="p-meds"><div class="card"><h2>Your medicines</h2>
+    <label class="f">Medicine name</label><input id="mdName"><div class="row2"><div><label class="f">How much</label><input id="mdDose" placeholder="Example: 1 pill, 400 mg"></div><div><label class="f">When</label><input id="mdTimes" placeholder="Example: morning and night"></div></div>
+    <label class="f">Doctor who prescribed it</label><input id="mdBy">
+    <button class="btn wide" id="mdAdd">Add medicine</button><div id="mdList"></div></div></div>
+
+  <div class="panel" id="p-slips"><div class="card"><h2>Work slips and doctor orders</h2>
+    <p>Your work-loss and help-at-home money depends on these. Every time a doctor gives you a slip, take a picture of it here. <b>Do not let one run out</b> — ask for the next one before the end date.</p>
+    <label class="f">What kind?</label><div class="choice" data-k="slipKind"><button class="on">Off work (disability)</button><button>Help at home (replacement services)</button><button>Attendant care</button><button>Other order</button></div>
+    <label class="btn gold wide"><input id="slipPhoto" type="file" accept="image/*,application/pdf" capture="environment" class="hidden">📷 Take a picture of the slip</label>
+    <p class="muted" id="ocrMsg">We try to read the dates for you (on your phone). Check them before saving.</p>
+    <div class="row2"><div><label class="f">From</label><input type="date" id="slFrom"></div><div><label class="f">Until</label><input type="date" id="slTo"></div></div>
+    <label class="f">Doctor</label><input id="slDoc" list="provList">
+    <button class="btn wide" id="slAdd">Save slip</button><div id="slList"></div></div></div>
+
+  <div class="panel" id="p-forms"><div class="card"><h2>Monthly forms</h2>
+    <p>Turn these in every month. We fill in what we already know.</p>
+    <label class="f">Which form?</label><div class="choice" data-k="cfType"><button class="on" data-v="household">Help at home ($20/day)</button><button data-v="attendant">Attendant care</button><button data-v="mileage">Medical mileage</button></div>
+    <label class="f">Month</label><input type="month" id="cfMonth">
+    <div id="cfHelper"><label class="f">Who helped you?</label><input id="cfHelpName"><div class="row2"><div><label class="f">Their phone</label><input id="cfHelpPhone" type="tel"></div><div><label class="f">Their address</label><input id="cfHelpAddr"></div></div></div>
+    <h3 id="cfHow">Add each day someone helped</h3>
+    <div id="cfDays"></div>
+    <button class="btn line wide" id="cfAddDay">+ Add a day</button>
+    <div class="sig" style="margin-top:12px"><label class="check"><input type="checkbox" id="cfSworn"> <span id="cfOath"></span></label><label class="f">Type your full name to sign</label><input id="cfSign"></div>
+    <button class="btn gold wide" id="cfSend">Sign and send</button>
+    <div id="cfDone"></div></div></div>
+
+  <div class="panel" id="p-upload"><div class="card"><h2>Send us papers</h2><p>Take a picture or choose a file. It goes into your private care file.</p><div id="needList"></div>
+    <label class="f">What is it?</label><select id="upCat"><option>Auto policy declarations page</option><option>Health insurance benefits summary</option><option>PIP benefits summary / explanation of benefits</option><option>Auto insurance card / policy</option><option>Police / crash report</option><option>Letter from the insurance company</option><option>Denial letter</option><option>Medical bill</option><option>Doctor notes / records</option><option>Pay stubs / proof of wages</option><option>Attorney paperwork</option><option>Other</option></select>
+    <label class="btn gold wide"><input id="upFile" type="file" accept="image/*,application/pdf" class="hidden">📷 Choose picture or file</label><div id="upList"></div></div></div>
+
+  <div class="panel" id="p-guide"><div class="card" id="guide"></div></div>
+
+  <div class="panel" id="p-info"><div class="card"><h2>My info</h2><p class="muted">Change anything here. It saves by itself.</p>
+    <label class="f">Phone</label><input type="tel" data-p="phone"><label class="f">Email</label><input type="email" data-p="email"><label class="f">Street address</label><input data-p="address">
+    <label class="f">Adjuster email</label><input type="email" data-f="adjusterEmail"><label class="f">Claim number</label><input data-f="claimNumber"><label class="f">Lawyer phone</label><input type="tel" data-f="attorneyPhone"></div></div>
+</section>
+</main>
+<footer>Crisp Cares Environmental Services LLC · NPI 1417574989 · <a href="tel:+12484038982">(248) 403-8982</a> · crispcareses@gmail.com<br>Private page. Your information is kept in your confidential care file. In an emergency, call 911. Crisp Cares coordinates care; it is not a law firm or nursing service.</footer>
+
+<script>
+(function(){
+'use strict';
+var EXEC='https://script.google.com/macros/s/AKfycbykXF0dOEEBjc0J3ABtTV6Wss0jFITlQ8_NmdfMh2hyO8P5pgwuWGralyfg59bQ-CNXfA/exec';
+var HS={A:'Vacuuming',B:'Dusting',C:'Cooking',D:'Dishwashing',E:'Making beds',F:'Ironing',G:'Laundry',H:'Changing linens',I:'Snow shoveling',J:'Grass cutting',K:'Grocery shopping',L:'Taking garbage out',M:'Driving',N:'Running errands',O:'Child care',P:'Home repairs',Q:'Window washing',R:'Other'};
+var AC={A:'Watching over me',B:'Walking',C:'Getting in/out of bed or chair',D:'Bathing',E:'Grooming',F:'Dressing',G:'Toileting',H:'Going to appointments',I:'Feeding',J:'On-call time',K:'Home exercises',L:'Memory / thinking exercises',M:'Wound care',N:'Planning appointments',O:'Medicine reminders / giving medicine',P:'Other'};
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function note(h,ok){var n=$('#note');n.className='note '+(ok?'ok':'bad');n.innerHTML=h;if(!ok)n.scrollIntoView({behavior:'smooth',block:'center'});clearTimeout(note.t);note.t=setTimeout(function(){n.className='note'},ok?5000:12000)}
+function call(action,payload){return fetch(EXEC,{method:'POST',body:JSON.stringify({bridge:'intake',action:action,payload:payload||{}}),redirect:'follow'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'Something went wrong. Please call or text (248) 403-8982.');return j.result})}
+function nice(d){if(!d)return'';var x=new Date(String(d).slice(0,10)+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+var TOKEN=(new URLSearchParams(location.search).get('i')||'').replace(/[^A-Za-z0-9]/g,'');
+var LS='cc_case_'+TOKEN, state={p:{},f:{}}, dirty={p:{},f:{}}, timer=null, saving=false, signed=false, DASH=null;
+
+/* ---------- autosave: local copy first, then server; retries until it sticks ---------- */
+function setSaved(t){$('#saved').textContent=t}
+function local(){try{localStorage.setItem(LS,JSON.stringify({p:state.p,f:state.f,dirty:dirty,at:Date.now()}))}catch(e){}}
+function queue(){local();setSaved('Saving…');clearTimeout(timer);timer=setTimeout(flush,700)}
+function flush(){
+  if(saving){clearTimeout(timer);timer=setTimeout(flush,500);return}
+  var patch={},n=0;Object.keys(dirty.p).forEach(function(k){patch[k]=state.p[k];n++});
+  if(Object.keys(dirty.f).length){patch.fields={};Object.keys(dirty.f).forEach(function(k){patch.fields[k]=state.f[k];n++})}
+  if(!n){setSaved('Saved ✓');return Promise.resolve()}
+  var sentP=dirty.p,sentF=dirty.f;dirty={p:{},f:{}};saving=true;
+  return call('cmSave',{token:TOKEN,patch:patch}).then(function(){saving=false;local();setSaved(navigator.onLine===false?'Saved on phone':'Saved ✓')})
+   .catch(function(){saving=false;Object.keys(sentP).forEach(function(k){dirty.p[k]=1});Object.keys(sentF).forEach(function(k){dirty.f[k]=1});local();setSaved('Saved on phone · retrying');clearTimeout(timer);timer=setTimeout(flush,4000)})}
+window.addEventListener('online',flush);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+window.addEventListener('pagehide',function(){flush()});
+
+function bind(){
+  $$('[data-p],[data-f]').forEach(function(el){
+    var isP=!!el.dataset.p,k=el.dataset.p||el.dataset.f;
+    el.addEventListener('input',function(){var v=el.value;if(isP){state.p[k]=v;dirty.p[k]=1}else{state.f[k]=v;dirty.f[k]=1}
+      $$((isP?'[data-p="':'[data-f="')+k+'"]').forEach(function(o){if(o!==el)o.value=v});queue()});
+    el.addEventListener('change',function(){el.dispatchEvent(new Event('input'))});
+  });
+  $$('.choice[data-c]').forEach(function(box){var k=box.dataset.c;$$('button',box).forEach(function(b){b.onclick=function(){state.f[k]=b.textContent;dirty.f[k]=1;paintChoice(box);queue();if(k==='hasAttorney')attToggle()}})});
+  $$('.choice[data-k]').forEach(function(box){$$('button',box).forEach(function(b){b.onclick=function(){$$('button',box).forEach(function(x){x.classList.toggle('on',x===b)});if(box.dataset.k==='cfType')cfSetup()}})});
+}
+function paintChoice(box){var v=state.f[box.dataset.c];$$('button',box).forEach(function(b){b.classList.toggle('on',b.textContent===v)})}
+function fill(){
+  $$('[data-p]').forEach(function(el){if(document.activeElement!==el)el.value=state.p[el.dataset.p]||''});
+  $$('[data-f]').forEach(function(el){if(document.activeElement!==el)el.value=state.f[el.dataset.f]||''});
+  $$('.choice[data-c]').forEach(paintChoice);attToggle();
+}
+function attToggle(){var y=state.f.hasAttorney==='Yes';$('#attBox').classList.toggle('hidden',!y);$('#agAttRow').classList.toggle('hidden',!y)}
+function show(id){['noLink','s1','s2','s3','dash'].forEach(function(x){$('#'+x).classList.toggle('hidden',x!==id)});window.scrollTo(0,0)}
+
+/* ---------- open ---------- */
+function start(){
+  bind();
+  if(TOKEN.length<30){show('noLink');setSaved('');return}
+  var saved=null;try{saved=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+  if(saved){state.p=saved.p||{};state.f=saved.f||{};dirty=saved.dirty||{p:{},f:{}};fill();show('s1')}
+  setSaved('Loading…');
+  call('cmOpen',{token:TOKEN}).then(function(r){
+    // server values fill in anything not still waiting to save from this phone
+    ['name','email','phone','dob','address'].forEach(function(k){if(!dirty.p[k]&&r[k])state.p[k]=r[k]});
+    Object.keys(r.fields||{}).forEach(function(k){if(!dirty.f[k])state.f[k]=r.fields[k]});
+    fill();local();signed=r.signed;
+    if(r.signed){openDash(r.caseId,r.dash)}else show(state.p.name&&state.p.phone&&state.p.email&&saved&&saved.step===2?'s2':'s1');
+    flush();
+  }).catch(function(e){if(/not valid/.test(e.message)){show('noLink');setSaved('')}else{setSaved('Saved on phone');note('We could not reach Crisp Cares right now. Keep going — your answers are saved on this phone and will send when the signal is back.',false);if(!saved)show('s1')}});
+}
+function needBasics(){var miss=[];if(!(state.p.name||'').trim())miss.push('name');if(!(state.p.phone||'').replace(/\D/g,'').match(/\d{10}/))miss.push('phone number');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.p.email||''))miss.push('email');if(miss.length){note('Please add your '+miss.join(', ')+'.',false);return false}return true}
+$('#to2').onclick=function(){if(!needBasics())return;flush();try{var s=JSON.parse(localStorage.getItem(LS));s.step=2;localStorage.setItem(LS,JSON.stringify(s))}catch(e){}show('s2')};
+$('#back1').onclick=function(){show('s1')};$('#to3').onclick=function(){flush();if(!$('#sigName').value)$('#sigName').value=state.p.name||'';show('s3')};$('#back2').onclick=function(){show('s2')};
+$('#signBtn').onclick=function(){
+  if(!needBasics())return show('s1');
+  if(!$('#agCm').checked||!$('#agHipaa').checked)return note('Please check the first two boxes to continue.',false);
+  if(!$('#sigName').value.trim())return note('Type your full name to sign.',false);
+  var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span> Signing…';
+  Promise.resolve(flush()).then(function(){return call('cmSign',{token:TOKEN,sign:{agreeCaseMgmt:true,agreeHipaa:true,agreeAttorney:$('#agAtt').checked,signedName:$('#sigName').value.trim()}})})
+   .then(function(r){b.disabled=false;b.textContent='Sign and open my case portal';signed=true;note('Signed. A copy is on its way to your email.',true);openDash(r.caseId,r.dash)})
+   .catch(function(e){b.disabled=false;b.textContent='Sign and open my case portal';note(esc(e.message),false)})};
+$$('[data-callme]').forEach(function(b){b.onclick=function(){flush();call('cmCallMe',{token:TOKEN,note:'Asked for a call from the case page'}).then(function(r){note(esc(r.message),true)}).catch(function(e){note('Please call or text (248) 403-8982. '+esc(e.message),false)})}});
+
+/* ---------- ID barcode (read on the phone only) ---------- */
+function loadScript(src){return new Promise(function(ok,no){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function imgCanvas(file,maxW,rot){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var sc=Math.min(1,maxW/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');var r=rot||0;c.width=r%180?h:w;c.height=r%180?w:h;var x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(r*Math.PI/180);x.drawImage(im,-w/2,-h/2,w,h);URL.revokeObjectURL(u);ok(c)};im.onerror=no;im.src=u})}
+function aamva(t){var g=function(code){var m=t.match(new RegExp('(?:^|[\\n\\r\\x1e])'+code+'([^\\n\\r\\x1e]*)'));return m?m[1].trim():''};
+  var first=g('DAC')||g('DCT').split(/[ ,]/)[0],last=g('DCS')||g('DAB'),mid=g('DAD'),dob=g('DBB'),r={};
+  var cap=function(s){return String(s).toLowerCase().replace(/(^|[\s'-])\S/g,function(c){return c.toUpperCase()})};
+  if(first||last)r.name=cap([first,mid&&mid!=='NONE'?mid:'',last].filter(Boolean).join(' '));
+  if(/^\d{8}$/.test(dob))r.dob=/^(19|20)/.test(dob)&&+dob.slice(4,6)<=12?dob.slice(0,4)+'-'+dob.slice(4,6)+'-'+dob.slice(6):dob.slice(4)+'-'+dob.slice(0,2)+'-'+dob.slice(2,4);
+  if(g('DAG'))r.address=cap(g('DAG'));if(g('DAI'))r.city=cap(g('DAI'));if(g('DAK'))r.zip=g('DAK').slice(0,5);return r}
+$('#idPhoto').onchange=function(){var file=this.files[0];if(!file)return;note('Reading your ID…',true);
+  loadScript('https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js').then(function(){
+    var Z=window.ZXing,hints=new Map();hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.PDF_417]);hints.set(Z.DecodeHintType.TRY_HARDER,true);
+    var reader=new Z.BrowserMultiFormatReader(hints),tries=[[1600,0],[1600,90],[2400,0],[1200,0],[2400,90]];
+    function next(i){if(i>=tries.length)return Promise.reject(new Error('no'));return imgCanvas(file,tries[i][0],tries[i][1]).then(function(c){return reader.decodeFromImageUrl(c.toDataURL('image/png'))}).catch(function(){return next(i+1)})}
+    return next(0)}).then(function(res){var r=aamva(res.getText()),n=0;
+      ['name','dob','address'].forEach(function(k){if(r[k]){state.p[k]=r[k];dirty.p[k]=1;n++}});['city','zip'].forEach(function(k){if(r[k]){state.f[k]=r[k];dirty.f[k]=1;n++}});
+      fill();queue();note(n?'Got it. Please check your name and add your phone and email.':'We read the barcode but found no name. Please type it.',!!n)})
+    .catch(function(){note('We could not read that picture. Try again in good light with the whole barcode showing, or just type your name.',false)});
+  this.value=''};
+
+/* ---------- dashboard ---------- */
+function openDash(caseId,dash){show('dash');$('#caseId').textContent=caseId;$('#hello').textContent='Hi '+String(state.p.name||'').split(' ')[0];render(dash);renderGuide();cfSetup();
+  var m=new Date();m.setMonth(m.getMonth()-1);$('#cfMonth').value=m.toISOString().slice(0,7)}
+$$('.tabs button').forEach(function(b){b.onclick=function(){$$('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});$$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.t)});if(b.dataset.t==='forms')cfPrefill();window.scrollTo(0,0)}});
+function go(action){action=String(action||'');if(/^tab:/.test(action)){tabTo(action.slice(4))}else if(/^upload:/.test(action)){tabTo('upload');var c=action.slice(7),sel=$('#upCat');if(![].some.call(sel.options,function(o){return o.text===c})){var o=document.createElement('option');o.text=c;sel.add(o,0)}sel.value=c;$('#upFile').click()}else if(/^url:/.test(action)){window.open(action.slice(4),'_blank','noopener')}else if(action==='call'){$('[data-callme]').click()}}
+function tabTo(t){var b=$('.tabs button[data-t="'+t+'"]');if(b)b.click()}
+function burst(el){var r=el.getBoundingClientRect(),cols=['#C9A961','#1B2951','#1f7a4d','#e8c87a'];for(var i=0;i<18;i++){var c=document.createElement('i');c.className='confetti';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';c.style.background=cols[i%4];c.style.setProperty('--dx',(Math.random()*200-100)+'px');c.style.setProperty('--dy',(Math.random()*-160-20)+'px');document.body.appendChild(c);setTimeout(function(x){x.remove()}.bind(null,c),1100)}}
+function actBtn(label,action){return action?'<button class="act" data-go="'+esc(action)+'">'+esc(label||'Open')+' →</button>':''}
+function renderMap(d){var steps=d.steps||[],done=steps.filter(function(s){return s.done==='Yes'}).length,pct=steps.length?Math.round(done*100/steps.length):0;
+  $('#ring').style.setProperty('--p',pct);$('#ringPct').textContent=pct+'%';$('#mapHello').textContent='Hi '+String(state.p.name||'').split(' ')[0]+' 👋';
+  $('#mapSub').textContent=steps.length?(done+' of '+steps.length+' steps done'+(pct===100?' — everything is handled!':'. Keep going!')):'Your case manager will add your steps here.';
+  var b=[];if(done>=1)b.push('🌱 First step');if(done>=3)b.push('🔥 On a roll');if(pct>=50)b.push('🏅 Halfway');if(pct===100)b.push('🏆 All done');var slips=(d.slips||[]).length;if(slips)b.push('📄 '+slips+' slip'+(slips>1?'s':'')+' on file');$('#badges').innerHTML=b.map(function(x){return '<span>'+x+'</span>'}).join('');
+  var nx=steps.filter(function(s){return s.done!=='Yes'})[0];
+  $('#nextUp').innerHTML=nx?'<div class="next"><small>Next up</small><div class="st" style="font-size:19px">'+esc(nx.title)+'</div>'+(nx.detail?'<div class="sd">'+esc(nx.detail)+'</div>':'')+(nx.due?'<div class="due">Due '+esc(nice(nx.due))+'</div>':'')+actBtn(nx.actionLabel,nx.action)+'</div>':'';
+  $('#matters').innerHTML=(d.matters||[]).map(function(m){return '<div class="matter '+esc(m.status)+'"><span class="amt">'+esc(m.amount||'')+'</span><span class="chip '+esc(m.status)+'">'+esc(m.status)+'</span><b>'+esc(m.title)+'</b><div class="sd">'+esc(m.nextStep||'')+'</div><div class="more">'+esc(m.summary||'')+(m.deadline?'<div class="due">Deadline: '+esc(nice(m.deadline))+'</div>':'')+'<div>'+actBtn(m.actionLabel,m.action)+'</div></div></div>'}).join('')||'<p class="muted">No claims added yet.</p>';
+  $$('#matters .matter').forEach(function(el){el.onclick=function(e){if(e.target.closest('[data-go]'))return;el.classList.toggle('open')}});
+  $('#steps').innerHTML=steps.map(function(s){return '<div class="step '+(s.done==='Yes'?'done':'')+'"><button class="tick" data-step="'+esc(s.id)+'" aria-label="Mark done">✓</button><div><div class="st">'+esc(s.title)+'</div>'+(s.detail?'<div class="sd">'+esc(s.detail)+'</div>':'')+(s.due&&s.done!=='Yes'?'<div class="due">Due '+esc(nice(s.due))+'</div>':'')+(s.done!=='Yes'?actBtn(s.actionLabel,s.action):'')+'</div></div>'}).join('')||'<p class="muted">No steps yet.</p>';
+  $$('#steps [data-step]').forEach(function(btn){btn.onclick=function(){var row=btn.closest('.step'),now=!row.classList.contains('done');row.classList.toggle('done',now);if(now)burst(btn);call('cmStep',{token:TOKEN,id:btn.dataset.step,done:now}).then(function(r){render(r.dash)}).catch(function(e){row.classList.toggle('done',!now);note(esc(e.message),false)})}});
+  var t=d.today;$('#timeline').innerHTML=(d.timeline||[]).map(function(e){return '<div class="ev '+esc(e.kind||'')+(e.date>t?' future':'')+'"><div class="d">'+esc(nice(e.date))+(e.date>t?' · coming up':'')+'</div><div class="t">'+esc(e.title)+'</div>'+(e.detail?'<div class="x">'+esc(e.detail)+'</div>':'')+actBtn(e.actionLabel,e.action)+'</div>'}).join('')||'<p class="muted">Your timeline will show here.</p>';
+  var need=(d.needed||[]).map(function(n){var c=n.key==='dec'?'Auto policy declarations page':'Health insurance benefits summary';return '<div class="need">'+esc(n.text)+'<br>'+actBtn('Send it now','upload:'+c)+'</div>'}).join('');$('#needList').innerHTML=need;
+  $$('[data-go]').forEach(function(b){b.onclick=function(e){e.stopPropagation();go(b.dataset.go)}})}
+function render(d){if(!d)return;DASH=d;var t=d.today;try{renderMap(d)}catch(e){console.error(e)}
+  $('#alerts').innerHTML=d.alerts.length?d.alerts.map(function(a){return '<div class="alert '+(a.level==='high'?'high':'')+'">'+esc(a.text)+'</div>'}).join(''):'<p class="muted">Nothing needs your attention right now.</p>';
+  var up=d.appts.filter(function(a){return a.date>=t&&a.status==='Scheduled'}).slice(0,5);
+  $('#nextList').innerHTML=up.length?up.map(function(a){return '<div class="item"><b>'+esc(nice(a.date))+' '+esc(a.time||'')+'</b><br>'+esc(a.provider)+(a.address?' — '+esc(a.address):'')+'</div>'}).join(''):'<p class="muted">No appointments saved. Add them under Appointments.</p>';
+  var meds=d.meds.filter(function(m){return m.active!=='No'});
+  $('#todayMeds').innerHTML=meds.length?meds.map(function(m){return '<div class="item"><b>'+esc(m.name)+'</b> '+esc(m.dose||'')+' — '+esc(m.times||'')+'</div>'}).join(''):'<p class="muted">No medicines saved.</p>';
+  $('#apList').innerHTML=d.appts.slice().reverse().map(function(a){return '<div class="item"><b>'+esc(nice(a.date))+' '+esc(a.time||'')+'</b> · '+esc(a.provider)+'<br>'+esc(a.purpose||'')+' <span class="muted">('+esc(a.status)+')</span>'+(a.status==='Scheduled'&&a.date<=t?' <button class="btn line" style="min-height:36px;padding:4px 12px;font-size:14px" data-went="'+esc(a.id)+'">I went</button> <button class="btn line" style="min-height:36px;padding:4px 12px;font-size:14px" data-miss="'+esc(a.id)+'">Missed</button>':'')+'</div>'}).join('');
+  $$('[data-went],[data-miss]').forEach(function(b){b.onclick=function(){call('cmUpdate',{token:TOKEN,kind:'appt',id:b.dataset.went||b.dataset.miss,changes:{status:b.dataset.went?'Attended':'Missed'}}).then(function(r){render(r.dash)}).catch(function(e){note(esc(e.message),false)})}});
+  $('#provList').innerHTML=d.providers.map(function(p){return '<option value="'+esc(p.name)+'">'}).join('');
+  $('#dvList').innerHTML=d.providers.map(function(p){return '<div class="item"><b>'+esc(p.name)+'</b> '+esc(p.specialty||'')+'<br>'+esc(p.phone||'')+' '+esc(p.address||'')+'</div>'}).join('');
+  $('#mdList').innerHTML=d.meds.map(function(m){return '<div class="item"><b>'+esc(m.name)+'</b> '+esc(m.dose||'')+' — '+esc(m.times||'')+(m.prescriber?' · '+esc(m.prescriber):'')+'</div>'}).join('');
+  $('#slList').innerHTML=d.slips.slice().reverse().map(function(s){return '<div class="item"><b>'+esc(s.kind)+'</b><br>'+esc(nice(s.from))+' to '+esc(nice(s.to))+(s.doctor?' · '+esc(s.doctor):'')+'</div>'}).join('');
+  $('#cfDone').innerHTML=d.forms.length?'<h3>Sent before</h3>'+d.forms.slice().reverse().map(function(f){return '<div class="item"><b>'+esc(f.formType)+'</b> · '+esc(f.month)+' · '+esc(f.total)+'<br><span class="muted">'+esc(f.sent||'')+'</span></div>'}).join(''):''}
+function v(id){return $(id).value.trim()}
+function add(kind,item,clear,btn){btn.disabled=true;call('cmAdd',{token:TOKEN,kind:kind,item:item}).then(function(r){btn.disabled=false;clear.forEach(function(i){$(i).value=''});render(r.dash);note('Saved ✓',true)}).catch(function(e){btn.disabled=false;note(esc(e.message),false)})}
+$('#apAdd').onclick=function(){if(!v('#apDate'))return note('Pick the date.',false);add('appt',{date:v('#apDate'),time:v('#apTime'),provider:v('#apProv'),address:v('#apAddr'),purpose:v('#apWhy')},['#apDate','#apTime','#apProv','#apAddr','#apWhy'],this)};
+$('#dvAdd').onclick=function(){if(!v('#dvName'))return note('Type the doctor name.',false);add('provider',{name:v('#dvName'),specialty:v('#dvSpec'),phone:v('#dvPhone'),address:v('#dvAddr')},['#dvName','#dvSpec','#dvPhone','#dvAddr'],this)};
+$('#mdAdd').onclick=function(){if(!v('#mdName'))return note('Type the medicine name.',false);add('med',{name:v('#mdName'),dose:v('#mdDose'),times:v('#mdTimes'),prescriber:v('#mdBy')},['#mdName','#mdDose','#mdTimes','#mdBy'],this)};
+
+/* ---------- slips: photo + date reading on the phone ---------- */
+var slipFile=null;
+function prep(f){if(/^image\//.test(f.type)&&f.type!=='image/gif'){return imgCanvas(f,2000,0).then(function(c){return{base64:c.toDataURL('image/jpeg',0.85).split(',')[1],mime:'image/jpeg',name:(f.name||'photo').replace(/\.[^.]+$/,'')+'.jpg'}}).catch(function(){return readFile(f).then(function(b){return{base64:b,mime:f.type,name:f.name||'photo.jpg'}})})}
+  return readFile(f).then(function(b){return{base64:b,mime:f.type||'application/pdf',name:f.name||'file.pdf'}})}
+function readFile(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1])};r.onerror=no;r.readAsDataURL(f)})}
+function toISO(m){var a=m.split(/[\/\-.]/).map(Number);if(a.length<3)return'';var y=a[2]<100?2000+a[2]:a[2];if(a[0]>12)return'';return y+'-'+String(a[0]).padStart(2,'0')+'-'+String(a[1]).padStart(2,'0')}
+$('#slipPhoto').onchange=function(){slipFile=this.files[0];if(!slipFile)return;$('#ocrMsg').textContent='Picture ready. Reading the dates…';
+  if(!/^image\//.test(slipFile.type)){$('#ocrMsg').textContent='File ready. Type the dates below.';return}
+  loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js').then(function(){return imgCanvas(slipFile,1800,0)}).then(function(c){return Tesseract.recognize(c,'eng')}).then(function(r){
+    var txt=r.data.text||'',ds=(txt.match(/\b\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}\b/g)||[]).map(toISO).filter(Boolean).sort();
+    var y=new Date().getFullYear();ds=ds.filter(function(d){var yy=+d.slice(0,4);return yy>=y-2&&yy<=y+1});
+    if(ds.length){if(!$('#slFrom').value)$('#slFrom').value=ds[0];if(!$('#slTo').value&&ds.length>1)$('#slTo').value=ds[ds.length-1];$('#ocrMsg').textContent='We found '+ds.length+' date(s). Please check them.'}
+    else $('#ocrMsg').textContent='We could not read dates. Please type them.'}).catch(function(){$('#ocrMsg').textContent='Picture ready. Please type the dates.'})};
+$('#slAdd').onclick=function(){var b=this,kind=$('.choice[data-k=slipKind] .on').textContent,slip={kind:kind,from:v('#slFrom'),to:v('#slTo'),doctor:v('#slDoc')};
+  if(!slip.to)return note('Put in the "Until" date from the slip.',false);b.disabled=true;
+  var go=slipFile?prep(slipFile).then(function(x){return call('cmUpload',{token:TOKEN,file:{category:'Disability certificate / doctor order',fileName:x.name,mimeType:x.mime,base64:x.base64,notes:kind+' '+slip.from+' to '+slip.to,slip:slip}})}):call('cmAdd',{token:TOKEN,kind:'slip',item:slip});
+  go.then(function(r){b.disabled=false;slipFile=null;['#slFrom','#slTo','#slDoc'].forEach(function(i){$(i).value=''});$('#ocrMsg').textContent='Saved. Add the next one when you get it.';render(r.dash);note('Slip saved ✓',true)}).catch(function(e){b.disabled=false;note(esc(e.message),false)})};
+
+/* ---------- uploads ---------- */
+$('#upFile').onchange=function(){var f=this.files[0],inp=this;if(!f)return;if(!/^image\//.test(f.type)&&f.size>8e6)return note('That file is too big (8 MB max). Try a picture instead.',false);note('Sending…',true);
+  prep(f).then(function(x){return call('cmUpload',{token:TOKEN,file:{category:$('#upCat').value,fileName:x.name,mimeType:x.mime,base64:x.base64}})}).then(function(r){inp.value='';$('#upList').insertAdjacentHTML('afterbegin','<div class="item">Received: <b>'+esc(r.fileName)+'</b></div>');note('Received ✓',true)}).catch(function(e){inp.value='';note(esc(e.message),false)})};
+
+/* ---------- monthly forms ---------- */
+function cfType(){return $('.choice[data-k=cfType] .on').dataset.v}
+function cfSetup(){var t=cfType();$('#cfHelper').classList.toggle('hidden',t==='mileage');$('#cfHow').textContent=t==='mileage'?'Each trip to a doctor, therapy, test or pharmacy':t==='attendant'?'Each day someone cared for you':'Each day someone helped you';
+  $('#cfOath').textContent=t==='mileage'?'These trips were for my accident injuries, and the miles are correct.':t==='attendant'?'The person above gave this care on these days, has not been paid for it yet, and expects to be paid. This is true to the best of my knowledge.':'Because of my accident injuries I could not do these jobs myself, and the person above did them on these days. This is true to the best of my knowledge.';
+  $('#cfDays').innerHTML='';cfDay()}
+function cfDay(pre){pre=pre||{};var t=cfType(),m=t==='household'?HS:t==='attendant'?AC:null,d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="row2"><div><label class="f">Date</label><input type="date" data-k="date" value="'+esc(pre.date||'')+'"></div><div>'+(t==='mileage'?'<label class="f">Round-trip miles</label><input inputmode="decimal" data-k="miles">':t==='attendant'?'<label class="f">Hours</label><input inputmode="decimal" data-k="hours">':'')+'</div></div>'+
+   (m?'<label class="f">What did they do? (tap all)</label><div class="chips">'+Object.keys(m).map(function(k){return '<button type="button" data-l="'+k+'">'+esc(m[k])+'</button>'}).join('')+'</div>':'<label class="f">Doctor or place</label><input data-k="provider" value="'+esc(pre.provider||'')+'"><label class="f">Address</label><input data-k="address" value="'+esc(pre.address||'')+'"><input type="hidden" data-k="reason" value="'+esc(pre.reason||'Accident-related visit')+'">');
+  $$('.chips button',d).forEach(function(b){b.onclick=function(){b.classList.toggle('on')}});$('#cfDays').appendChild(d)}
+$('#cfAddDay').onclick=function(){cfDay()};
+function cfPrefill(){var t=cfType(),mv=$('#cfMonth').value;if(!signed)return;call('cmPrefill',{token:TOKEN,formType:t,month:mv}).then(function(r){
+  if(r.providerName&&!$('#cfHelpName').value){$('#cfHelpName').value=r.providerName;$('#cfHelpPhone').value=r.providerPhone;$('#cfHelpAddr').value=r.providerAddress}
+  if(t==='mileage'&&r.rows.length){$('#cfDays').innerHTML='';r.rows.forEach(cfDay);note('We added '+r.rows.length+' visit(s) from your appointments. Add the miles.',true)}}).catch(function(){})}
+$('#cfMonth').onchange=cfPrefill;$$('.choice[data-k=cfType] button').forEach(function(b){b.addEventListener('click',function(){setTimeout(cfPrefill,0)})});
+$('#cfSend').onclick=function(){var t=cfType(),m=t==='household'?HS:t==='attendant'?AC:null,b=this;
+  var rows=$$('#cfDays .item').map(function(d){var o={};$$('[data-k]',d).forEach(function(i){o[i.dataset.k]=i.value});if(m){var ls=$$('.chips .on',d).map(function(x){return x.dataset.l});o.codes=ls.join(', ');o.detail=ls.map(function(l){return m[l]}).join(', ')}return o}).filter(function(o){return o.date&&(o.codes||o.miles||o.hours||o.provider)});
+  if(!$('#cfMonth').value)return note('Pick the month.',false);if(!rows.length)return note('Add at least one day, and tap what was done.',false);
+  if(!$('#cfSworn').checked||!v('#cfSign'))return note('Check the box and type your full name to sign.',false);
+  var mm=new Date($('#cfMonth').value+'-15T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  var form={formType:t,month:mm,signedName:v('#cfSign'),sworn:true,rows:rows,claimNumber:state.f.claimNumber||''};
+  if(t!=='mileage'){form.providerName=v('#cfHelpName');form.providerPhone=v('#cfHelpPhone');form.providerAddress=v('#cfHelpAddr');if(!form.providerName)return note('Type the name of the person who helped you.',false)}
+  b.disabled=true;b.innerHTML='<span class="spin"></span> Sending…';
+  call('cmClaimForm',{token:TOKEN,form:form}).then(function(r){b.disabled=false;b.textContent='Sign and send';$('#cfSworn').checked=false;$('#cfSign').value='';cfSetup();note('Signed and saved: <b>'+esc(r.fileName)+'</b> ('+esc(r.total)+'). It is '+esc(r.adjuster||'with Crisp Cares')+'.',true);return call('cmOpen',{token:TOKEN})}).then(function(o){if(o&&o.dash)render(o.dash)}).catch(function(e){b.disabled=false;b.textContent='Sign and send';note(esc(e.message),false)})};
+
+/* ---------- benefits guide (unlocked after signing) ---------- */
+function renderGuide(){$('#guide').innerHTML='<h2>Your benefits guide</h2><p class="muted">General information about Michigan auto no-fault and Medicaid, current as of December 2026. It is not legal advice. Your lawyer decides legal strategy; your case manager keeps the paperwork moving.</p>'+
+ G('What your car insurance (PIP) pays','<li><b>Medical care</b> for your accident injuries, up to the medical limit you or your household picked on the policy: unlimited, $500,000, $250,000, $50,000 (Medicaid option), or none (Medicare opt-out). Ask the adjuster which level your policy has.</li><li><b>Work loss</b>: 85% of what you earned before taxes, for up to 3 years. There is a monthly maximum: <b>$7,455</b> for accidents from Oct 1, 2026 to Sep 30, 2027 ($7,201 for accidents Oct 2025 – Sep 2026). You need doctor slips that keep you off work, with no gaps, plus pay stubs or tax papers.</li><li><b>Replacement services</b> (help at home): up to <b>$20 a day</b> for up to 3 years for chores you can no longer do — cleaning, cooking, laundry, yard work, driving, errands. A doctor should order it, and the help must be written down every month on the household services form.</li><li><b>Attendant care</b>: paid personal care (bathing, dressing, watching over you) when a doctor orders it. Family can be paid, with limits on hours for family and friends. Hours go on the attendant care form every month.</li><li><b>Mileage</b> to and from medical visits for your injuries. Keep every trip on the mileage form.</li>')+
+ G('Deadlines that matter','<li>Tell the insurance company in writing within <b>1 year</b> of the accident (filing the claim does this).</li><li>Bills and losses generally have to be claimed within 1 year of when they happen, so send the monthly forms every month — do not save them up.</li><li>The insurance company should pay within <b>30 days</b> after getting reasonable proof. If it is late it may owe <b>12% interest</b>, and it can be ordered to pay your lawyer\'s fee if it unreasonably refused or delayed.</li><li>If you are being turned down, your lawyer watches the deadline to sue; if you have no lawyer, call us right away.</li>')+
+ G('Doctor visits picked by the insurance company (IMEs)','<li>The insurance company can send you to a doctor it picks. Go — missing it can stop your benefits.</li><li>Bring a list of your injuries and medicines, be honest and specific, and tell us right after. Your lawyer may send someone with you.</li><li>That doctor is not your doctor. Keep seeing your own doctors.</li>')+
+ G('Keep your money coming: the paper trail','<li>Never let a work slip or home-help order run out. Ask for the next one at every visit.</li><li>Go to every appointment, or reschedule — missed visits are used to cut benefits.</li><li>Keep every letter from the insurance company and send us a picture the same day, especially denials.</li><li>Do not sign anything from the other driver\'s insurance company without your lawyer.</li><li>Your case portal sends you a reminder every morning.</li>')+
+ G('Medicaid and other health insurance','<li>For an auto accident, the car insurance (PIP) pays first when your policy covers medical care. Medicaid and Medicare pay <b>after</b> — they are "secondary." Do not let accident care be billed to Medicaid when PIP covers it.</li><li>If your policy has a limited medical amount (like $50,000 or $250,000) and it gets used up, Medicaid or your health plan can pick up after that.</li><li>Tell every doctor both: your auto claim number <b>and</b> your health insurance.</li>')+
+ G('Home Help (Medicaid) vs. help at home from PIP','<li><b>PIP replacement services</b> = up to $20/day for chores, paid by your car insurance because of the accident. No income test.</li><li><b>Medicaid Home Help</b> = a Michigan Medicaid program that pays a caregiver for personal care (and some chores tied to it) when you need hands-on help. You must have full Medicaid, a doctor (MD, DO, PA, NP, OT or PT enrolled in Medicaid) must fill out the <b>DHS-54A Medical Needs form</b>, and a worker does an in-home assessment. You must need hands-on help (level 3 or higher) with at least one daily activity like bathing, dressing, eating, toileting or moving.</li><li>They cannot pay twice for the same help. If PIP covers it, PIP pays. Home Help can matter after PIP benefits end or for needs not caused by the accident.</li><li><b>MI Choice Waiver</b> is a bigger Medicaid program for people who need nursing-home level care but want to stay home.</li>')+
+ G('Medicaid money rules: 5-year look-back, assets, spend-down','<li><b>Look-back</b>: for long-term care (nursing home, MI Choice waiver, and Home Help/home health in a penalty period), Medicaid looks at money and property given away or sold for too little in the last <b>60 months (5 years)</b>. Giving things away can cause a penalty period where Medicaid will not pay for that care. Talk to us before moving money or property.</li><li><b>Assets</b>: for long-term care in 2026 the limit for one person is about <b>$9,950</b> in countable assets (your home and one car are usually not counted).</li><li><b>Deductible ("spend-down")</b>: if your income is over the Medicaid limit, you may still qualify by using medical bills to cover the amount over the limit each month. Once your bills reach that amount, Medicaid pays for the rest of that month. Keep every medical bill and receipt.</li><li>An accident settlement can affect Medicaid. Tell your lawyer you are on Medicaid before any settlement.</li>')+
+ G('Working with your lawyer','<li>In Michigan a contingency fee cannot be more than one-third of what is recovered (court rule MCR 8.121). Ask for your fee agreement in writing.</li><li>Ask your lawyer how often they will update you and who to call. Write your questions down and ask for answers in writing.</li><li>Your PIP benefits (medical bills, work loss, $20/day) are paid by your own insurance whether or not you sue the other driver. Ask your lawyer if they take a fee from PIP payments that were never disputed.</li><li>We send your lawyer an organized file: appointments, doctors, slips, forms and what was paid — so nothing gets lost.</li>')+
+ G('What to keep','<li>Insurance card, claim number, adjuster name and email</li><li>Police / crash report number</li><li>Every doctor slip and order</li><li>Pay stubs from before the accident, and your tax return</li><li>Every bill, letter and denial</li><li>Your monthly forms (we keep copies too)</li>')+
+ '<p class="muted">Sources: MCL 500.3107, 500.3107c, 500.3142, 500.3145, 500.3148; DIFS Bulletin 2026-20-INS; Michigan Medicaid manuals ASM 105/115/120 (Home Help), BEM 106 (MI Choice), BEM 405 (divestment), BEM 545 (deductible); MCR 8.121.</p>'}
+function G(t,b){return '<details><summary>'+t+'</summary><ul>'+b+'</ul></details>'}
+
+start();
+})();
+</script>
+</body>
+</html>
