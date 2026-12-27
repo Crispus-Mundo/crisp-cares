@@ -383,7 +383,7 @@ function start(){
   bind();
   if(TOKEN.length<30){show('noLink');setSaved('');return}
   var saved=null;try{saved=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
-  if(saved){state.p=saved.p||{};state.f=saved.f||{};dirty=saved.dirty||{p:{},f:{}};fill();show('s1')}
+  if(saved){state.p=saved.p||{};state.f=saved.f||{};dirty=saved.dirty||{p:{},f:{}};fill()}
   setSaved('Loading…');
   call('cmOpen',{token:TOKEN}).then(function(r){
     // server values fill in anything not still waiting to save from this phone
@@ -392,7 +392,7 @@ function start(){
     fill();local();signed=r.signed;
     if(r.signed){openDash(r.caseId,r.dash)}else show(state.p.name&&state.p.phone&&state.p.email&&saved&&saved.step===2?'s2':'s1');
     flush();
-  }).catch(function(e){if(/not valid/.test(e.message)){show('noLink');setSaved('')}else{setSaved('Saved on phone');note('We could not reach Crisp Cares right now. Keep going — your answers are saved on this phone and will send when the signal is back.',false);if(!saved)show('s1')}});
+  }).catch(function(e){if(/not valid/.test(e.message)){show('noLink');setSaved('')}else{setSaved('Saved on phone');note('We could not reach Crisp Cares right now. Keep going — your answers are saved on this phone and will send when the signal is back.',false);show('s1')}});
 }
 function needBasics(){var miss=[];if(!(state.p.name||'').trim())miss.push('name');if(!(state.p.phone||'').replace(/\D/g,'').match(/\d{10}/))miss.push('phone number');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.p.email||''))miss.push('email');if(miss.length){note('Please add your '+miss.join(', ')+'.',false);return false}return true}
 $('#to2').onclick=function(){if(!needBasics())return;flush();try{var s=JSON.parse(localStorage.getItem(LS));s.step=2;localStorage.setItem(LS,JSON.stringify(s))}catch(e){}show('s2')};
